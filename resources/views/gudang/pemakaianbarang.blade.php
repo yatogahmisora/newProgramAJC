@@ -12,18 +12,21 @@
          (.tb-report) dan modal filter (.rt-filter). --}}
     <link
         rel="stylesheet"
-        href="{!! URL::asset('css/report-table.css') !!}?v={{ @filemtime(base_path('public/css/report-table.css')) ?: '1' }}"
+        href="{!! URL::asset('css/report-table.css') !!}?v={{ @filemtime(base_path('public/css/report-table.css')) ?: '1' }}
+    "
     />
 
     {{-- Dimuat ULANG setelah report-table.css supaya .po-* / .rt-* versi po-table-header.css menang
          saat spesifisitas seri. --}}
     <link
         rel="stylesheet"
-        href="{!! URL::asset('css/po-table-header.css') !!}?v={{ @filemtime(base_path('public/css/po-table-header.css')) ?: '1' }}"
+        href="{!! URL::asset('css/po-table-header.css') !!}?v={{ @filemtime(base_path('public/css/po-table-header.css')) ?: '1' }}
+    "
     />
     <link
         rel="stylesheet"
-        href="{!! URL::asset('css/scrollbar-autohide.css') !!}?v={{ @filemtime(base_path('public/css/scrollbar-autohide.css')) ?: '1' }}"
+        href="{!! URL::asset('css/scrollbar-autohide.css') !!}?v={{ @filemtime(base_path('public/css/scrollbar-autohide.css')) ?: '1' }}
+    "
     />
 
     {{-- Tampilan tabel list (#tabel, #tabelRetur) disamakan dengan Kas lewat kelas po-list-tb -
@@ -335,7 +338,10 @@
                             role="tabpanel"
                             aria-labelledby="nav-home-tab"
                         >
-                            <table id="tabel" class="data-table po-aksi-hover po-list-tb">
+                            <table
+                                id="tabel"
+                                class="data-table po-aksi-hover po-list-tb"
+                            >
                                 <thead>
                                     <tr>
                                         <th
@@ -1064,14 +1070,6 @@
                                                         />
                                                     </div>
                                                 </div>
-                                                {{-- <div class="row align-items-center mb-2">
-                    <div class="col-md-4">
-                      <label for="koreksiAddQtyOS" class="form-label">Qty OS</label>
-                    </div>
-                    <div class="col-md-8">
-                      <input id="koreksiAddQtyOS" type="number" value="0.00" class="form-control text-right" disabled>
-                    </div>
-                  </div> --}}
                                             </div>
                                         </div>
                                     </div>
@@ -1106,7 +1104,10 @@
                                             class="dph-table-wrap"
                                             style="max-height: 40vh"
                                         >
-                                            <table id="koreksiTable" class="dph-tb">
+                                            <table
+                                                id="koreksiTable"
+                                                class="dph-tb"
+                                            >
                                                 <thead>
                                                     <tr>
                                                         <th scope="col">
@@ -1143,158 +1144,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div
-                                    id="formKoreksiEdit"
-                                    class="container-fluid showhide"
-                                >
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <h4></h4>
-                                        </div>
-                                    </div>
-
-                                    <div class="container-fluid">
-                                        <div class="row">
-                                            <!-- Kolom 1 -->
-                                            <div class="col-md-4">
-                                                <div
-                                                    class="row align-items-center mb-2"
-                                                >
-                                                    <div class="col-md-4">
-                                                        <label
-                                                            for="koreksiEditKodeBrg"
-                                                            class="form-label"
-                                                            >Kode Barang</label
-                                                        >
-                                                    </div>
-                                                    <div class="col-md-8">
-                                                        <input
-                                                            id="koreksiEditKodeBrg"
-                                                            type="text"
-                                                            class="form-control"
-                                                            disabled
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    class="row align-items-center mb-2"
-                                                >
-                                                    <div class="col-md-4">
-                                                        <label
-                                                            for="koreksiEditNamaBrg"
-                                                            class="form-label"
-                                                            >Nama Barang</label
-                                                        >
-                                                    </div>
-                                                    <div class="col-md-8">
-                                                        <input
-                                                            id="koreksiEditNamaBrg"
-                                                            type="text"
-                                                            class="form-control"
-                                                            disabled
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Kolom 2 -->
-                                            <div class="col-md-4">
-                                                <div
-                                                    class="row align-items-center mb-2"
-                                                >
-                                                    <div class="col-md-4">
-                                                        <label
-                                                            for="koreksiEditSatuan"
-                                                            class="form-label"
-                                                            >Satuan</label
-                                                        >
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <input
-                                                            type="text"
-                                                            id="koreksiEditSatuan"
-                                                            value="PCS"
-                                                            class="form-control text-center"
-                                                            disabled
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    class="row align-items-center mb-2"
-                                                >
-                                                    <div class="col-md-4">
-                                                        <label
-                                                            for="koreksiEditInputQty"
-                                                            class="form-label"
-                                                            >Qty</label
-                                                        >
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <input
-                                                            id="koreksiEditInputQty"
-                                                            type="text"
-                                                            value="0.00"
-                                                            class="form-control text-right"
-                                                            oninput="
-                                                                formatAngkaKetik(
-                                                                    this,
-                                                                )
-                                                            "
-                                                            onblur="
-                                                                formatAngkaInput(
-                                                                    this,
-                                                                )
-                                                            "
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Kolom 3 -->
-                                            <div class="col-md-4">
-                                                <!-- <div class="row align-items-center mb-2">
-                            <div class="col-md-4">
-                              <label for="koreksiEditInputQty" class="form-label">Qty</label>
-                            </div>
-                            <div class="col-md-8">
-                              <input id="koreksiEditInputQty" type="number" value="0.00" class="form-control text-right">
-                            </div>
-                          </div> -->
-                                                <!-- <div class="row align-items-center mb-2">
-                            <div class="col-md-4">
-                              <label for="koreksiEditQtyOS" class="form-label">Qty OS</label>
-                            </div>
-                            <div class="col-md-8">
-                              <input id="koreksiEditQtyOS" type="number" value="0.00" class="form-control text-right" disabled>
-                            </div>
-                          </div> -->
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="row mt-2">
-                                        <div
-                                            class="col-md-12 text-right"
-                                            id="contentContainer"
-                                        >
-                                            <button
-                                                type="button"
-                                                class="btn btn-action-danger btn-danger btn-pill-primary"
-                                                onclick="buttonBatalShowHide()"
-                                            >
-                                                Batal
-                                            </button>
-                                            <button
-                                                id=""
-                                                type="button"
-                                                onclick="submitEditKoreksi()"
-                                                class="btn btn-action-primary btn-primary btn-pill-primary"
-                                            >
-                                                Simpan
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
+                                {{-- Form Edit Item Koreksi (#formKoreksiEdit) diganti edit inline di #koreksiTable:
+                                     hanya Qty yang bisa dikoreksi, jadi tombol edit mengubah sel Qty baris itu
+                                     menjadi input #koreksiEditInputQty + tombol simpan/batal. Lihat
+                                     buttonKoreksiEdit(). --}}
                                 <div class="row"></div>
                                 <div class="row"></div>
                             </div>
@@ -1693,6 +1546,7 @@
 
         function buttonBatalShowHide() {
             $(".showhide").hide();
+            pbkInlineTutup();
         }
 
         function submitAddKoreksi() {
@@ -1921,6 +1775,52 @@
             });
         }
 
+        /* Tabel #koreksiTable (Koreksi Pemakaian Barang): edit inline - tombol edit mengubah sel Qty
+         * baris itu menjadi input #koreksiEditInputQty dan sel Action menjadi simpan/batal.
+         * submitEditKoreksi() membaca input itu + koreksiDataEdit, jadi tidak berubah. Hanya satu baris
+         * yang diedit pada satu waktu; pbkInlineTutup() mengembalikannya jadi baris biasa. */
+        var pbkEditIndex = -1;
+
+        function pbkRenderKoreksiRows() {
+            pbkEditIndex = -1;
+            let rowTable = "";
+            koreksiPenerimaanArray.forEach((item, i) => {
+                let qnt = 0.0;
+                if (item.QNT) {
+                    qnt = parseFloat(item.QNT).toFixed(2);
+                }
+                rowTable += `<tr class="text-left">
+        <td>${item.KODEBRG}</td>
+        <td>${item.NAMABRG}</td>
+        <td class="text-right">${qnt}</td>
+        <td class="text-center">${item.Satuan}</td>
+        <td class="text-center">
+        <div class="action-buttons">
+        <button type="button" class="btn-action-sm btn-action-success" data-toggle="tooltip" title="Edit" onclick="buttonKoreksiEdit(${i})"><i class="bi bi-pen"></i></button>
+        <button type="button" class="btn-action-sm btn-action-danger" data-toggle="tooltip" title="Hapus" onclick="buttonKoreksiDelete(${i})"><i class="bi bi-trash"></i></button>
+        </div></td>
+        </tr>`;
+            });
+            document.getElementById("koreksiTableData").innerHTML = rowTable;
+        }
+
+        function pbkInlineTutup() {
+            if (pbkEditIndex >= 0) pbkRenderKoreksiRows();
+        }
+
+        // Enter = Simpan, Esc = Batal. stopPropagation supaya Esc tidak ikut menutup modal/halaman.
+        function pbkInlineKey(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                formatAngkaInput(e.target);
+                submitEditKoreksi();
+            } else if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                buttonBatalShowHide();
+            }
+        }
+
         function buttonKoreksiEdit(index) {
             let akses = $("#akses_iskoreksi").val();
 
@@ -1929,29 +1829,37 @@
                 return;
             }
             $(".showhide").hide();
-            // console.log(koreksiPenerimaanArray[index])
-            // console.log(index)
+            pbkInlineTutup();
+
+            // Cari <tr>-nya SETELAH pbkInlineTutup(): kalau ada baris lain yang sedang diedit,
+            // tbody baru saja digambar ulang.
+            const tr = document.querySelectorAll("#koreksiTableData > tr")[index];
             koreksiDataEdit = koreksiPenerimaanArray[index];
+            if (!tr || !koreksiDataEdit) return;
             console.log("edit data", koreksiDataEdit);
             let qnt = 0.0;
             if (koreksiDataEdit.QNT) {
                 qnt = parseFloat(koreksiDataEdit.QNT).toFixed(2);
             }
-            document.getElementById("koreksiEditKodeBrg").value =
-                koreksiDataEdit.KODEBRG;
-            document.getElementById("koreksiEditNamaBrg").value =
-                koreksiDataEdit.NAMABRG;
-            // document.getElementById("koreksiEditQtyOS").value = koreksiDataEdit.QntOS
-            document.getElementById("koreksiEditInputQty").value = formatAngka(
-                (parseFloat(qnt) || 0).toFixed(2),
-            );
-            document.getElementById("koreksiEditSatuan").value = koreksiDataEdit.Satuan;
-            $("#formKoreksiEdit").show();
-            document.getElementById("formKoreksiEdit").scrollIntoView();
+
+            // Hanya sel Qty (kolom ke-3) dan Action (kolom ke-5) yang berubah; sisanya tetap teks.
+            tr.classList.add("dph-inline-row");
+            tr.cells[2].innerHTML = `<input id="koreksiEditInputQty" type="text" inputmode="decimal" class="form-control form-control-sm dph-inline-inp dph-inline-num text-right" aria-label="Qty" oninput="formatAngkaKetik(this)" onblur="formatAngkaInput(this)" onkeydown="pbkInlineKey(event)">`;
+            tr.cells[4].innerHTML = `<div class="action-buttons">
+        <button type="button" class="btn-action-sm btn-action-success" title="Simpan" onclick="submitEditKoreksi()"><i class="bi bi-check2"></i></button>
+        <button type="button" class="btn-action-sm btn-action-danger" title="Batal" onclick="buttonBatalShowHide()"><i class="bi bi-x"></i></button>
+        </div>`;
+            pbkEditIndex = index;
+
+            const qty = document.getElementById("koreksiEditInputQty");
+            qty.value = formatAngka((parseFloat(qnt) || 0).toFixed(2));
+            qty.focus();
+            qty.select();
         }
 
         function buttonKoreksiAdd() {
             $(".showhide").hide();
+            pbkInlineTutup();
             document.getElementById("koreksiAddKodeBrg").value = "";
             document.getElementById("koreksiAddNamaBrg").value = "";
             // document.getElementById("koreksiAddQtyOS").value = 0.00
@@ -3111,6 +3019,7 @@
 
         function refreshKoreksi(NOBUKTI) {
             $(".showhide").hide();
+            pbkInlineTutup();
 
             let _token = $("#_token").val();
             $.ajax({
@@ -3152,30 +3061,8 @@
             date1 = date.getFullYear() + "-" + month + "-" + day;
             $("#input_koreksi_tanggal").val(date1);
 
-            let rowTable = "";
-            koreksiPenerimaanArray.forEach((item, i) => {
-                let qnt = 0.0;
-                let qntos = 0.0;
-                if (item.QNT) {
-                    qnt = parseFloat(item.QNT).toFixed(2);
-                }
-                if (item.QntOS) {
-                    qntos = parseFloat(item.QntOS).toFixed(2);
-                }
-                rowTable += `<tr class="text-left">
-        <td>${item.KODEBRG}</td>
-        <td>${item.NAMABRG}</td>
-        <td class="text-right">${qnt}</td>
-        <td class="text-center">${item.Satuan}</td>
-        <td class="text-center">
-        <div class="action-buttons">
-        <button type="button" class="btn-action-sm btn-action-success" data-toggle="tooltip" title="Edit" onclick="buttonKoreksiEdit(${i})"><i class="bi bi-pen"></i></button>
-        <button type="button" class="btn-action-sm btn-action-danger" data-toggle="tooltip" title="Hapus" onclick="buttonKoreksiDelete(${i})"><i class="bi bi-trash"></i></button>
-        </div></td>
-        </td>
-        </tr>`;
-            });
-            document.getElementById("koreksiTableData").innerHTML = rowTable;
+            // Baris digambar oleh pbkRenderKoreksiRows() (juga dipakai pbkInlineTutup()).
+            pbkRenderKoreksiRows();
             $.ajax({
                 url: "{!! url('pemakaianbarangkoreksiaddlist') !!}",
                 type: "post",
@@ -3323,6 +3210,7 @@
             console.log(NOBUKTI);
 
             $(".showhide").hide();
+            pbkInlineTutup();
             let _token = $("#_token").val();
 
             $.ajax({
@@ -3358,30 +3246,8 @@
             date1 = date.getFullYear() + "-" + month + "-" + day;
             $("#input_koreksi_tanggal").val(date1);
 
-            let rowTable = "";
-            koreksiPenerimaanArray.forEach((item, i) => {
-                let qnt = 0.0;
-                let qntos = 0.0;
-                if (item.QNT) {
-                    qnt = parseFloat(item.QNT).toFixed(2);
-                }
-                if (item.QntOS) {
-                    qntos = parseFloat(item.QntOS).toFixed(2);
-                }
-                rowTable += `<tr class="text-left">
-        <td>${item.KODEBRG}</td>
-        <td>${item.NAMABRG}</td>
-        <td class="text-right">${qnt}</td>
-        <td class="text-center">${item.Satuan}</td>
-        <td class="text-center">
-        <div class="action-buttons">
-        <button type="button" class="btn-action-sm btn-action-success" data-toggle="tooltip" title="Edit" onclick="buttonKoreksiEdit(${i})"><i class="bi bi-pen"></i></button>
-        <button type="button" class="btn-action-sm btn-action-danger" data-toggle="tooltip" title="Hapus" onclick="buttonKoreksiDelete(${i})"><i class="bi bi-trash"></i></button>
-        </div></td>
-        </td>
-        </tr>`;
-            });
-            document.getElementById("koreksiTableData").innerHTML = rowTable;
+            // Baris digambar oleh pbkRenderKoreksiRows() (juga dipakai pbkInlineTutup()).
+            pbkRenderKoreksiRows();
 
             $.ajax({
                 url: "{!! url('pemakaianbarangkoreksiaddlist') !!}",
