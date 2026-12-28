@@ -348,6 +348,20 @@
     position: static;
     height: 55px !important;
   }
+
+  /* Varian Add/Edit (page2), tanpa kotak alamat gudang:
+       baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
+       baris 2: Keterangan (selebar No Bukti s/d Tanggal) */
+  #formBsGrid .tb-header.tb-header-satubaris {
+    grid-template-areas:
+      "nobukti tanggal asal tujuan"
+      "ket     ket     .    .";
+  }
+  @media (max-width: 767.98px) {
+    #formBsGrid .tb-header.tb-header-satubaris {
+      grid-template-areas: "nobukti" "tanggal" "asal" "tujuan" "ket";
+    }
+  }
 </style>
 {{-- end header form Add/Edit/Detail --}}
 @endsection
@@ -629,7 +643,7 @@
       <input type="text" class="form-control text-center" id="input_add_nourut" placeholder="" readonly hidden>
       <input type="text" class="form-control text-center" id="input_add_urut" placeholder="" readonly hidden>
 
-      <div class="tb-header">
+      <div class="tb-header tb-header-satubaris">
         <div class="tb-field tb-f-nobukti">
           <label>No Bukti</label>
           <input type="text" class="form-control text-left" id="input_add_nobukti" placeholder="" disabled>
@@ -640,28 +654,19 @@
         </div>
         <div class="tb-field tb-f-asal">
           <label>Gudang Asal</label>
-          <select class="form-control text-left" id="input_add_kodeGudangAsal" onchange="tbOnChangeGudang('Asal')">
+          <select class="form-control text-left" id="input_add_kodeGudangAsal">
             <option value="">-</option>
           </select>
-        </div>
-        <div class="tb-field tb-f-alamatasal">
-          <textarea style="width: 100%; resize: none;" rows=3 placeholder="Gudang Asal"
-            class="form-control text-left" id="input_add_namaGudangAsal" disabled></textarea>
         </div>
         <div class="tb-field tb-f-tujuan">
           <label>Gudang Tujuan</label>
-          <select class="form-control text-left" id="input_add_kodeGudangTujuan" onchange="tbOnChangeGudang('Tujuan')">
+          <select class="form-control text-left" id="input_add_kodeGudangTujuan">
             <option value="">-</option>
           </select>
         </div>
-        <div class="tb-field tb-f-alamattujuan">
-          <textarea style="width: 100%; resize: none;" rows=3 placeholder="Gudang Tujuan"
-            class="form-control text-left" id="input_add_namaGudangTujuan" disabled></textarea>
-        </div>
         <div class="tb-field tb-f-ket">
           <label>Keterangan</label>
-          <textarea style="width: 100%; resize: none;" rows=3 onblur="onChangeKeterangan()" placeholder="Keterangan"
-            class="form-control" id="input_add_keterangan"></textarea>
+          <input type="text" class="form-control text-left" id="input_add_keterangan" placeholder="Keterangan" onblur="onChangeKeterangan()">
         </div>
       </div>
 
@@ -935,29 +940,12 @@
         </div>
 
         <div class="row">
-          <div class="col-md-12 mt-2 text-right">
-            <button type="button" class="btn btn-primary btn-lg" style="
-              height: 30px; 
-              padding: 4px 12px; 
-              border-radius: 20px; 
-              font-size: 0.75rem; 
-              font-weight: 600; 
-              text-transform: uppercase; 
-              transition: background-color 0.3s, box-shadow 0.3s;
-              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);"
-              onclick="buttonAddAddItem()" class="btn btn-secondary" hidden><b>+ Tambah Item</b></button>
-              <button type="button" id="buttonSimpanData" class="btn btn-chip-biru btn-lg" style="
-              height: 30px; 
-              padding: 4px 12px; 
-              border-radius: 20px; 
-              font-size: 0.75rem; 
-              font-weight: 600; 
-              text-transform: uppercase; 
-              transition: background-color 0.3s, box-shadow 0.3s;
-              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);"
+          <div class="col-md-12 mt-2 text-right" id="contentContainer">
+            <button type="button" class="btn btn-chip-biru"
+              onclick="buttonAddAddItem()" hidden><b>+ Tambah Item</b></button>
+              <button type="button" id="buttonSimpanData" class="btn btn-primary btn-action-primary btn-pill-primary"
               onclick="submitAddAdd()">Simpan</button>
-              <button type="button" id="buttonSimpanEdit" class="btn btn-chip-biru btn-lg"
-              style="height: 30px; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase;"
+              <button type="button" id="buttonSimpanEdit" class="btn btn-primary btn-action-primary btn-pill-primary"
               onclick="buttonCloseFormEditData()">Simpan</button>
           </div>
         </div>
@@ -4951,13 +4939,6 @@ function tbIsiDropdownGudang () {
   })
 }
 
-// Dipanggil onchange #input_add_kodeGudangAsal/#input_add_kodeGudangTujuan.
-function tbOnChangeGudang (suffix) {
-  let kode = $('#input_add_kodeGudang' + suffix).val()
-  let item = listGudangDropdown.find(function (g) { return g.KODEGDG === kode })
-  document.getElementById('input_add_namaGudang' + suffix).value = item ? (item.Alamat || '') : ''
-}
-
 // Isi kotak alamat di page4 (Detail) dari listGudangDropdown yang sama -- dipanggil
 // setelah #detail_kodeGudangAsal/Tujuan di-set ke kode gudangnya (lihat buttonDetailAdd()).
 function tbIsiDetailGudang () {
@@ -6906,9 +6887,7 @@ function refreshDataTableAdd (NOBUKTI) {
       document.getElementById("tabel_data_add").innerHTML = rowTable;
 
       document.getElementById("input_add_kodeGudangAsal").value = dataTableAdd[0].GdgAsal;
-      tbOnChangeGudang('Asal');
       document.getElementById("input_add_kodeGudangTujuan").value = dataTableAdd[0].GdgTujuan;
-      tbOnChangeGudang('Tujuan');
       document.getElementById("input_add_keterangan").value = dataHeaderAdd[0].Keterangan;
 
       $('#tabel_add').DataTable({
@@ -6917,15 +6896,13 @@ function refreshDataTableAdd (NOBUKTI) {
         info: false,
         searching: false,
         ordering: false,
+        // Kolom Qty: 1% + nowrap = selebar isinya. Nama Barang sengaja tanpa width supaya
+        // mengambil sisa lebar tabel.
         columnDefs: [
           { width: "5%", targets: 0 },
           { width: "15%", targets: 1 },
-          { width: "30%", targets: 2 },
           { width: "10%", targets: 3 },
-          ...(showQtyTransfer
-            ? [{ width: "9%", targets: 4 }, { width: "9%", targets: 5 }]
-            : [{ width: "10%", targets: 4 }]),
-          { width: "25%", targets: -1 },
+          { width: "1%", targets: showQtyTransfer ? [4, 5, 6] : [4, 5] },
         ]
       });
 	if (tipeform === 'add') {
@@ -7038,9 +7015,7 @@ function refreshDataTableEdit (NOBUKTI) {
       if (dataHeaderAdd.length) {
         const hdr = dataHeaderAdd[0];
         $("#input_add_kodeGudangAsal").val(hdr.GDGASAL ?? filteredList[0]?.GdgAsal ?? '');
-        tbOnChangeGudang('Asal');
         $("#input_add_kodeGudangTujuan").val(filteredList[0]?.GdgTujuan ?? '');
-        tbOnChangeGudang('Tujuan');
         $("#input_add_nobukti").val(hdr.nobukti ?? '');
         $("#input_add_nourut").val(hdr.NoUrut ?? '');
         $("#input_add_tanggal").val(formatDate(hdr.Tanggal ?? ''));
@@ -7054,13 +7029,14 @@ function refreshDataTableEdit (NOBUKTI) {
         searching: false,
         ordering: false,
         order: [[1, 'asc']],
+        // Kolom Qty: 1% + nowrap = selebar isinya. Nama Barang sengaja tanpa width supaya
+        // mengambil sisa lebar tabel.
         columnDefs: [
           { width: "15%", targets: 0 },
-          { width: "35%", targets: 1 },
           { width: "10%", targets: 2 },
-          { width: "10%", targets: 3, className: "text-right" },
-          { width: "10%", targets: 4, className: "text-right" },
-          { width: "20%", targets: 5, orderable: false, className: "text-right" },
+          { width: "1%", targets: 3, className: "text-right" },
+          { width: "1%", targets: 4, className: "text-right" },
+          { width: "1%", targets: 5, orderable: false, className: "text-right" },
         ]
       });
 
@@ -7162,9 +7138,7 @@ function refreshDataTableDetail (NOBUKTI) {
       if (dataHeaderAdd.length) {
         const hdr = dataHeaderAdd[0];
         $("#input_add_kodeGudangAsal").val(hdr.GDGASAL ?? filteredList[0]?.GdgAsal ?? '');
-        tbOnChangeGudang('Asal');
         $("#input_add_kodeGudangTujuan").val(filteredList[0]?.GdgTujuan ?? '');
-        tbOnChangeGudang('Tujuan');
         $("#input_add_nobukti").val(hdr.nobukti ?? '');
         $("#input_add_nourut").val(hdr.NoUrut ?? '');
         $("#input_add_tanggal").val(formatDate(hdr.Tanggal ?? ''));
@@ -7178,13 +7152,14 @@ function refreshDataTableDetail (NOBUKTI) {
         searching: false,
         ordering: false,
         order: [[1, 'asc']],
+        // Kolom Qty: 1% + nowrap = selebar isinya. Nama Barang sengaja tanpa width supaya
+        // mengambil sisa lebar tabel.
         columnDefs: [
           { width: "15%", targets: 0 },
-          { width: "35%", targets: 1 },
           { width: "10%", targets: 2 },
-          { width: "10%", targets: 3, className: "text-right" },
-          { width: "10%", targets: 4, className: "text-right" },
-          { width: "20%", targets: 5, orderable: false, className: "text-right" },
+          { width: "1%", targets: 3, className: "text-right" },
+          { width: "1%", targets: 4, className: "text-right" },
+          { width: "1%", targets: 5, orderable: false, className: "text-right" },
         ]
       });
 
