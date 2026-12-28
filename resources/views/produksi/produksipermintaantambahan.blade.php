@@ -230,7 +230,17 @@
   <div class="modal-body" id="prmFormBody" style="padding-left:0; padding-right:0;">
 
     <div id="prmBlokRest">
-      <div class="prm-section-title">Tambah Bahan Baku</div>
+      {{-- Tambah barang INLINE langsung di baris tabel (pola sama dengan Detail BOM di
+           produksibom.blade.php: pbDetMainTambahBaris()/pbDetMainBarisInlineHtml()) --
+           TIDAK ADA lagi form pemilihan terpisah di bawah tabel. Klik "Tambah Barang" ->
+           satu baris input muncul di baris terakhir tabel -> isi Kode Barang (lewat picker)
+           + Qty -> Simpan/Batal. Baris yang sudah disimpan TETAP baru masuk ke prmItems
+           lokal (belum ke server) -- dikirim semua sekaligus lewat prmSimpan(), sama seperti
+           sebelumnya, cuma cara mengisinya yang dibuat inline. --}}
+      <div class="prm-section-title" style="display:flex; align-items:center; justify-content:space-between;">
+        <span>Tambah Bahan Baku</span>
+        <button type="button" class="btn btn-sm btn-chip-biru" onclick="prmTambahBarisMulai()">Tambah Barang</button>
+      </div>
 
       <div class="row">
         <div class="col-12" style="overflow:auto;">
@@ -243,43 +253,6 @@
             </thead>
             <tbody id="tabel_data_prmform"><tr><td colspan="5" class="text-center text-muted">Belum ada barang</td></tr></tbody>
           </table>
-        </div>
-      </div>
-
-      <div class="row mt-2">
-        <div class="col-md-4">
-          <div class="form-group">
-            <label>Kode Barang</label>
-            <div class="input-group">
-              <input type="text" class="form-control" id="input_prm_pilih_kodebrg" disabled>
-              <div class="input-group-append">
-                <button id="btn_prm_pilih_barang" style="height:33px;" type="button" class="btn btn-chip-biru btn-select" onclick="prmBukaPickerBarang()" disabled><i class="bi bi-search"></i></button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="form-group">
-            <label>Nama Barang</label>
-            <input type="text" class="form-control" id="input_prm_pilih_namabrg" disabled>
-          </div>
-        </div>
-        <div class="col-md-1">
-          <div class="form-group">
-            <label>Satuan</label>
-            <input type="text" class="form-control" id="input_prm_pilih_sat" disabled>
-          </div>
-        </div>
-        <div class="col-md-2">
-          <div class="form-group">
-            <label>Qty</label>
-            <input type="text" inputmode="decimal" class="form-control text-right" id="input_prm_pilih_qty">
-          </div>
-        </div>
-        <div class="col-md-2 d-flex align-items-end">
-          <div class="form-group w-100">
-            <button type="button" class="btn btn-chip-biru w-100" onclick="prmTambahBaris()">Simpan</button>
-          </div>
         </div>
       </div>
 
@@ -651,8 +624,7 @@ function prmBukaFormTambah () {
   document.getElementById('input_prm_spk').value = ''
   document.getElementById('input_prm_spk_tanggal').value = ''
   document.getElementById('input_prm_keterangan').value = ''
-  document.getElementById('btn_prm_pilih_barang').disabled = true
-  prmKosongkanPilihBarang()
+  prmInlineAktif = false
   prmRenderGrid()
 
   $('#page1').hide()
@@ -669,8 +641,7 @@ function prmBukaFormEdit (nobukti) {
   document.getElementById('input_prm_spk').value = ''
   document.getElementById('input_prm_spk_tanggal').value = ''
   document.getElementById('input_prm_keterangan').value = ''
-  document.getElementById('btn_prm_pilih_barang').disabled = true
-  prmKosongkanPilihBarang()
+  prmInlineAktif = false
   prmRenderGrid()
 
   $('#page1').hide()
@@ -702,7 +673,6 @@ function prmPilihSPK (nobukti, tanggal) {
   prmSPKAktif = { Nobukti: nobukti, Tanggal: tanggal }
   document.getElementById('input_prm_spk').value = nobukti
   document.getElementById('input_prm_spk_tanggal').value = tanggal ? String(tanggal).substring(0, 10) : ''
-  document.getElementById('btn_prm_pilih_barang').disabled = false
 }
 
 let tabelPilihSPKPrmDT = null
@@ -751,16 +721,50 @@ function prmBukaPickerSPK () {
   $('#formPilihSPKPrm').modal('show')
 }
 
-function prmKosongkanPilihBarang () {
-  document.getElementById('input_prm_pilih_kodebrg').value = ''
-  document.getElementById('input_prm_pilih_namabrg').value = ''
-  document.getElementById('input_prm_pilih_sat').value = ''
-  document.getElementById('input_prm_pilih_qty').value = ''
-  prmPilihSat = ''
-}
-
 let prmPilihSat = ''
 let tabelPilihBarangPrmDT = null
+// Baris tambah INLINE di tabel #tabel_data_prmform (pola sama dengan pbDetMainEditState di
+// produksibom.blade.php) -- null = tidak sedang nambah, true = satu baris input tampil di
+// baris terakhir tabel. Tidak perlu status per-urut karena di sini cuma Tambah, tidak ada Edit
+// baris yang sudah ada (hapus langsung lewat prmHapusBaris()).
+let prmInlineAktif = false
+
+function prmTambahBarisMulai () {
+  if (!prmSPKAktif) {
+    alertify.warning('Pilih No. SPK terlebih dahulu')
+    return
+  }
+  prmInlineAktif = true
+  prmRenderGrid()
+}
+
+function prmBatalInline () {
+  prmInlineAktif = false
+  prmPilihSat = ''
+  prmRenderGrid()
+}
+
+function prmBarisInlineHtml () {
+  return `
+    <tr>
+      <td>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control" id="input_prm_inline_kodebrg" value="" readonly>
+          <div class="input-group-append">
+            <button type="button" class="btn btn-chip-biru btn-select" onclick="prmBukaPickerBarang()" title="Cari Kode Barang"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+      </td>
+      <td><input type="text" class="form-control form-control-sm" id="input_prm_inline_namabrg" value="" disabled></td>
+      <td><input type="text" inputmode="decimal" class="form-control form-control-sm text-right" id="input_prm_inline_qty" value=""></td>
+      <td><input type="text" class="form-control form-control-sm" id="input_prm_inline_sat" value="" disabled></td>
+      <td class="text-center">
+        <button class="btn-action-sm btn-action-primary" type="button" onclick="prmSimpanBarisInline()" title="Simpan"><i class="bi bi-check2"></i></button>
+        <button class="btn-action-sm btn-action-danger" type="button" onclick="prmBatalInline()" title="Batal"><i class="bi bi-x"></i></button>
+      </td>
+    </tr>
+  `
+}
 
 function prmBukaPickerBarang () {
   if (!prmSPKAktif) {
@@ -793,9 +797,9 @@ function prmBukaPickerBarang () {
       },
       createdRow: function (row, data) {
         $(row).addClass('pick-row').on('click', function () {
-          document.getElementById('input_prm_pilih_kodebrg').value = data.KODEBRG
-          document.getElementById('input_prm_pilih_namabrg').value = data.NAMABRG
-          document.getElementById('input_prm_pilih_sat').value = data.SAT1 || ''
+          document.getElementById('input_prm_inline_kodebrg').value = data.KODEBRG
+          document.getElementById('input_prm_inline_namabrg').value = data.NAMABRG
+          document.getElementById('input_prm_inline_sat').value = data.SAT1 || ''
           prmPilihSat = data.SAT1 || ''
           $('#formPilihBarangPrm').modal('hide')
         })
@@ -807,12 +811,12 @@ function prmBukaPickerBarang () {
   $('#formPilihBarangPrm').modal('show')
 }
 
-// Masukkan baris yang sedang dipilih (kodebrg/namabrg/qty) ke grid lokal -- belum dikirim ke server,
-// baru terkirim semua sekaligus saat Simpan (prmSimpan()), langsung masuk BP (bukan antrian).
-function prmTambahBaris () {
-  let kodebrg = $('#input_prm_pilih_kodebrg').val()
-  let namabrg = $('#input_prm_pilih_namabrg').val()
-  let qty = angkaPRM($('#input_prm_pilih_qty').val())
+// Simpan baris inline ke grid lokal -- belum dikirim ke server, baru terkirim semua sekaligus
+// saat Simpan (prmSimpan()), langsung masuk BP (bukan antrian).
+function prmSimpanBarisInline () {
+  let kodebrg = $('#input_prm_inline_kodebrg').val()
+  let namabrg = $('#input_prm_inline_namabrg').val()
+  let qty = angkaPRM($('#input_prm_inline_qty').val())
 
   if (!kodebrg) {
     alertify.warning('Pilih Kode Barang terlebih dahulu')
@@ -828,13 +832,15 @@ function prmTambahBaris () {
   }
 
   prmItems.push({ kodebrg, namabrg, qty, sat: prmPilihSat })
-  prmKosongkanPilihBarang()
+  prmInlineAktif = false
+  prmPilihSat = ''
   prmRenderGrid()
 }
 
 // Qty: saat mengetik hanya angka dan titik (maks. 2 desimal) yang diterima; saat keluar kolom
-// nilainya dirapikan ke format 2 desimal (ribuan koma) lewat formatAngkaPRM().
-$(document).on('input', '#input_prm_pilih_qty', function () {
+// nilainya dirapikan ke format 2 desimal (ribuan koma) lewat formatAngkaPRM(). Delegasi lewat
+// document supaya tetap berlaku walau baris inline-nya baru dibuat ulang tiap render.
+$(document).on('input', '#input_prm_inline_qty', function () {
   let v = this.value.replace(/[^0-9.]/g, '')
   let titik = v.indexOf('.')
   if (titik !== -1) {
@@ -843,7 +849,7 @@ $(document).on('input', '#input_prm_pilih_qty', function () {
   this.value = v
 })
 
-$(document).on('blur', '#input_prm_pilih_qty', function () {
+$(document).on('blur', '#input_prm_inline_qty', function () {
   let n = angkaPRM(this.value)
   if (isNaN(n)) { return }
   this.value = formatAngkaPRM(n)
@@ -855,12 +861,8 @@ function prmHapusBaris (kodebrg) {
 }
 
 function prmRenderGrid () {
-  if (!prmItems.length) {
-    document.getElementById('tabel_data_prmform').innerHTML = '<tr><td colspan="5" class="text-center text-muted">Belum ada barang</td></tr>'
-    return
-  }
-
   let rowTable = ''
+
   prmItems.forEach((it) => {
     rowTable += `
       <tr>
@@ -871,6 +873,15 @@ function prmRenderGrid () {
         <td><button type="button" class="btn-action-sm btn-action-danger" onclick="prmHapusBaris('${it.kodebrg}')"><i class="bi bi-trash"></i></button></td>
       </tr>`
   })
+
+  if (prmInlineAktif) {
+    rowTable += prmBarisInlineHtml()
+  }
+
+  if (!rowTable) {
+    rowTable = '<tr><td colspan="5" class="text-center text-muted">Belum ada barang</td></tr>'
+  }
+
   document.getElementById('tabel_data_prmform').innerHTML = rowTable
 }
 
