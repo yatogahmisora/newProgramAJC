@@ -73,6 +73,26 @@
     border-color: #b0e0c6;
     color: #256f49;
   }
+
+  /* Ukuran font tabel #page1 disamakan 1:1 dengan marketing/so.blade.php: so.blade.php sendiri
+     TIDAK pakai class po-list-page (lihat po-table-header.css), jadi ukuran dasarnya cuma
+     didapat dari tampilan-purchasing-css (header 12px abu-abu) ditambah font-size dasar
+     14px + padding 11-12px/16px yang di SO datang dari blok <style> khusus per-ID (bukan dari
+     po-list-page). Disalin langsung ke #tabel/#tabel7 di sini, selektor per-ID supaya menang
+     tanpa perlu menambah class po-list-page ke #contentContainer (yang juga mengubah .card/
+     tombol aksi, efek samping yang tidak diinginkan di halaman ini). */
+  #tabel.data-table,
+  #tabel7.data-table {
+    font-size: 14px;
+  }
+  #tabel.data-table thead th,
+  #tabel7.data-table thead th {
+    padding: 11px 16px;
+  }
+  #tabel.data-table tbody td,
+  #tabel7.data-table tbody td {
+    padding: 12px 16px;
+  }
 </style>
 
 @include('marketing.partials.tampilan-purchasing-css')
@@ -238,26 +258,29 @@
 
   <div class="modal-body" id="bpFormBody" style="padding-left:0; padding-right:0;">
     <input type="hidden" id="input_bp_nourut">
-    <div class="row">
-      <div class="col-md-3">
+    {{-- Satu baris: field pendek (Nomor Bukti/Tanggal/Gudang/Shift/No. SPK/Qty/Satuan) dibuat
+         lebar tetap sesuai isinya, Barang Jadi (nama barang bisa panjang) membagi sisa lebar --
+         pola sama dengan baris WIP/BJ/No. Bukti/Tanggal di produksispk.blade.php. --}}
+    <div class="row align-items-end">
+      <div class="col-md-auto" style="width:230px;">
         <div class="form-group">
           <label>Nomor Bukti</label>
           <input type="text" class="form-control" id="input_bp_nobukti" disabled>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-auto" style="width:170px;">
         <div class="form-group">
           <label>Tanggal</label>
           <input type="date" class="form-control" id="input_bp_tanggal">
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-auto" style="width:150px;">
         <div class="form-group">
           <label>Gudang</label>
           <select class="form-control" id="input_bp_gudang"></select>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-auto" style="width:90px;">
         <div class="form-group">
           <label>Shift</label>
           <select class="form-control" id="input_bp_shift">
@@ -269,28 +292,25 @@
           </select>
         </div>
       </div>
-    </div>
-
-    <div class="row">
-      <div class="col-md-3">
+      <div class="col-md-auto" style="width:190px;">
         <div class="form-group">
           <label>No. SPK</label>
           <input type="text" class="form-control" id="input_bp_nospk" disabled>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-md">
         <div class="form-group">
-          <label>Nama Barang Jadi</label>
+          <label>Barang Jadi</label>
           <input type="text" class="form-control" id="input_bp_namabarangjadi" disabled>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-auto" style="width:110px;">
         <div class="form-group">
           <label>Qty</label>
           <input type="text" class="form-control text-right" id="input_bp_qtybarangjadi" disabled>
         </div>
       </div>
-      <div class="col-md-2">
+      <div class="col-md-auto" style="width:90px;">
         <div class="form-group">
           <label>Satuan</label>
           <input type="text" class="form-control" id="input_bp_satbarangjadi" disabled>
@@ -298,7 +318,7 @@
       </div>
       {{-- Tombol Ambil SPK DISEMBUNYIKAN sementara (d-none) -- bukan dihapus: Ambil SPK sudah berjalan
            otomatis saat form dibuka dari "+". Untuk menampilkannya lagi ganti d-none jadi d-flex. --}}
-      <div class="col-md-2 d-none align-items-end">
+      <div class="col-md-auto d-none align-items-end">
         <div class="form-group">
           <button type="button" class="btn btn-chip-biru" onclick="bpAmbilSPK()"><i class="bi bi-check2"></i> Ambil SPK</button>
         </div>
@@ -308,7 +328,7 @@
     <div class="row mt-2">
       <div class="col-12 d-flex justify-content-end gap-2 mb-1" id="bpFormSwitcherQty">
         <button type="button" id="bpBtnIsiNolAtauReset" class="btn btn-sm rounded-pill btn-pill-pastel-green" onclick="bpIsiSemuaQty(0)">Isi 0 Semua</button>
-        <button type="button" id="bpBtnIsiSisaSemua" class="btn btn-sm rounded-pill btn-pill-pastel-green" onclick="bpIsiSemuaQty('sisa')">Isi Sisa Semua</button>
+        <button type="button" id="bpBtnIsiSisaSemua" class="btn btn-sm rounded-pill btn-pill-pastel-green" onclick="bpIsiSemuaQty('sisa')">Reset QTY</button>
       </div>
       <div class="col-12" style="overflow:auto;">
         <table class="bp-grid">
