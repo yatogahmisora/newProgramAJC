@@ -1020,6 +1020,15 @@ table.data-table.po-aksi-hover:where(.po-list-tb) tbody tr:hover td:first-child 
     min-width: 100px;
     font-variant-numeric: tabular-nums;
 }
-.dph-tb .dph-inline-row .btn-chip-biru {
-    height: 30px;
+/* Tombol cari di sebelah input: tingginya mengikuti input (stretch), jangan dipatok. Tinggi
+   input berbeda per halaman: 38px di dalam #formBsGrid (aturan ID di newmaster.css menang atas
+   .dph-inline-inp), 30px di luar. `.dph-tb .input-group` di atas memakai align-items:center,
+   jadi harus dikembalikan ke stretch di sini. */
+.dph-tb .dph-inline-row .input-group {
+    align-items: stretch;
+}
+.dph-tb .dph-inline-row .input-group .btn-chip-biru {
+    height: auto;
+    padding-top: 0;
+    padding-bottom: 0;
 }

@@ -225,6 +225,8 @@ order by B.Urut
     $periode = app('App\Http\Controllers\GlobalController')->getPeriode();
 
 
+    $search = '%' . $req->search . '%';
+
     // return ["gudang" => $req->gudang , "bulan" => $periode->bulan , "tahun" => $periode->tahun];
 
 
@@ -248,14 +250,16 @@ order by B.Urut
         where A.KodeGrp='BJ'
           and a.isAktif=1
           and (
-                a.namabrg like '%".$req->search."%'
-                or a.kodebrg like '%".$req->search."%'
+                a.namabrg like :searchNama
+                or a.kodebrg like :searchKode
               )
         order by A.KodeBrg
     ", [
         "gudang" => $req->gudang,
         "bulan"  => $periode->bulan,
-        "tahun"  => $periode->tahun
+        "tahun"  => $periode->tahun,
+        "searchNama" => $search,
+        "searchKode" => $search
     ]);
     return $listData;
   }

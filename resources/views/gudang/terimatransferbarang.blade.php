@@ -150,24 +150,16 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)
   }
 
-  /* newmaster.css memaku `#formBsGrid .form-control` setinggi 38px, sehingga atribut rows pada
-     textarea (alamat Gudang rows=3, Keterangan rows=5/3) tidak berefek dan kotaknya hanya satu
-     baris. Textarea dikembalikan ke tinggi aslinya — sama seperti di
-     gudang/permintaantransferbarang.blade.php. */
-  #formBsGrid textarea.form-control {
-    height: auto;
-  }
-
   /* Header form page2/3/4/5: grid 4 kolom supaya baris sejajar.
-       baris 1: No Bukti | Gudang Asal | Gudang Tujuan | Keterangan
-       baris 2: Tanggal  | Alamat      | Alamat        | (Keterangan memanjang 2 baris)
+       baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
+       baris 2: Keterangan (selebar No Bukti s/d Tanggal)
      Label langsung di atas field (tanpa .form-group) supaya jaraknya rapat. */
   .ttb-header {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas:
-      "nobukti asal       tujuan       ket"
-      "tanggal alamatasal alamattujuan ket";
+      "nobukti tanggal asal tujuan"
+      "ket     ket     .    .";
     column-gap: 24px;
     row-gap: 16px;
     align-items: start;
@@ -180,40 +172,15 @@
   .ttb-header .ttb-field > label {
     margin: 0 0 6px;
   }
-  .ttb-f-nobukti      { grid-area: nobukti; }
-  .ttb-f-tanggal      { grid-area: tanggal; }
-  .ttb-f-asal         { grid-area: asal; }
-  .ttb-f-alamatasal   { grid-area: alamatasal; }
-  .ttb-f-tujuan       { grid-area: tujuan; }
-  .ttb-f-alamattujuan { grid-area: alamattujuan; }
-  .ttb-header .ttb-f-ket {
-    grid-area: ket;
-    align-self: stretch;
-  }
-  #formBsGrid .ttb-header .ttb-f-ket textarea.form-control {
-    flex: 1 1 auto;
-  }
-  /* Alamat (tanpa label) mengisi tinggi baris 2 yang ditentukan blok Tanggal (label + input), supaya
-     atas & bawahnya sejajar dengan Tanggal. Textarea absolute supaya rows=3 tidak ikut memperbesar baris. */
-  .ttb-header .ttb-f-alamatasal,
-  .ttb-header .ttb-f-alamattujuan {
-    align-self: stretch;
-    position: relative;
-  }
-  #formBsGrid .ttb-header .ttb-f-alamatasal textarea.form-control,
-  #formBsGrid .ttb-header .ttb-f-alamattujuan textarea.form-control {
-    position: absolute;
-    inset: 0;
-    height: auto;
-  }
+  .ttb-f-nobukti { grid-area: nobukti; }
+  .ttb-f-tanggal { grid-area: tanggal; }
+  .ttb-f-asal    { grid-area: asal; }
+  .ttb-f-tujuan  { grid-area: tujuan; }
+  .ttb-f-ket     { grid-area: ket; }
   @media (max-width: 767.98px) {
     .ttb-header {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "nobukti" "tanggal" "asal" "alamatasal" "tujuan" "alamattujuan" "ket";
-    }
-    #formBsGrid .ttb-header .ttb-f-alamatasal textarea.form-control,
-    #formBsGrid .ttb-header .ttb-f-alamattujuan textarea.form-control {
-      position: static;
+      grid-template-areas: "nobukti" "tanggal" "asal" "tujuan" "ket";
     }
   }
 </style>
@@ -382,22 +349,13 @@
           <label>Gudang Asal</label>
           <input type="text" class="form-control text-left" id="input_add_gudangAsal" placeholder="" disabled>
         </div>
-        <div class="ttb-field ttb-f-alamatasal">
-          <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Asal"
-            class="form-control text-left" id="input_add_alamatGudangAsal" disabled></textarea>
-        </div>
         <div class="ttb-field ttb-f-tujuan">
           <label>Gudang Tujuan</label>
           <input type="text" class="form-control text-left" id="input_add_gudangTujuan" placeholder="" disabled>
         </div>
-        <div class="ttb-field ttb-f-alamattujuan">
-          <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Tujuan"
-            class="form-control text-left" id="input_add_alamatGudangTujuan" disabled></textarea>
-        </div>
         <div class="ttb-field ttb-f-ket">
           <label>Keterangan</label>
-          <textarea style="width: 100%; resize: none;" rows=3 placeholder="Keterangan"
-            class="form-control" id="input_add_keterangan"></textarea>
+          <input type="text" class="form-control text-left" id="input_add_keterangan" placeholder="Keterangan">
         </div>
       </div>
     </div>
@@ -463,22 +421,13 @@
         <label>Gudang Asal</label>
         <input type="text" class="form-control text-left" id="input_gudangasal_nama" placeholder="" disabled>
       </div>
-      <div class="ttb-field ttb-f-alamatasal">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Asal"
-          class="form-control text-left" id="input_koreksi_alamatGudangAsal" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-tujuan">
         <label>Gudang Tujuan</label>
         <input type="text" class="form-control text-left" id="input_gudangtujuan_nama" placeholder="" disabled>
       </div>
-      <div class="ttb-field ttb-f-alamattujuan">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Tujuan"
-          class="form-control text-left" id="input_koreksi_alamatGudangTujuan" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-ket">
         <label>Keterangan</label>
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Keterangan"
-          class="form-control" id="input_koreksi_keterangan" onblur="onChangeHeader('NOTE' , 'input_koreksi_keterangan')"></textarea>
+        <input type="text" class="form-control text-left" id="input_koreksi_keterangan" onblur="onChangeHeader('NOTE' , 'input_koreksi_keterangan')" placeholder="Keterangan">
       </div>
     </div>
 
@@ -504,59 +453,6 @@
             </div>
           </div>
         </div>
-    <div id="formKoreksiEdit" class="container-fluid showhideitem mt-4">
-    <div class="row mb-3">
-      <div class="col-4">
-        <h4 id="h4KoreksiEditItem" style="margin-left:-15px;">Edit Item</h4>
-      </div>
-    </div>
-
-    {{-- Jarak antar baris (mb-3) + label sejajar tengah dengan input (align-items-center, label mb-0). --}}
-    <div class="row" id="formBsGrid">
-      <div class="col-md-6">
-        <div class="row mb-3 align-items-center">
-          <div class="col-md-3" >
-            <label class="mb-0">Kode Barang</label>
-          </div>
-          <div class="col-md-4">
-            <input id="KoreksiEditKodeBrg" type="text" class="form-control text-center" disabled>
-          </div>
-        </div>
-
-        <div class="row mb-3 align-items-center">
-          <div class="col-md-3" >
-            <label class="mb-0">Nama Barang</label>
-          </div>
-          <div class="col-md-4">
-            <input id="KoreksiEditNamaBrg" type="text" class="form-control text-center" disabled>
-          </div>
-        </div>
-
-        <div class="row mb-3 align-items-center">
-          <div class="col-md-3" >
-            <label class="mb-0">Quantity</label>
-          </div>
-          <div class="col-md-3">
-            <input id="KoreksiEditInputQty" type="text" class="form-control text-right" value="0.00" oninput="formatAngkaKetik(this)" onblur="formatAngkaInput(this)">
-          </div>
-          <div class="col-md-2" >
-            <label class="mb-0">Satuan</label>
-          </div>
-          <div class="col-md-3">
-            <input id="KoreksiEditInputSat" type="text" class="form-control text-center" disabled>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row mt-3">
-      <div class="col-md-12 text-right" id="contentContainer">
-        <button type="button" class="btn btn-action-danger btn-danger btn-pill-primary" onclick="buttonKoreksiItemBatal()">Batal</button>
-
-        <button id="buttonSubmitKoreksiEdit" type="button" onclick="submitKoreksiEdit()" class="btn btn-primary btn-action-primary btn-pill-primary">Simpan</button>
-      </div>
-    </div>
-  </div>
 
   </div>
 </div>
@@ -685,23 +581,14 @@
         <input type="text" class="form-control text-left" id="input_detailkoreksi_gudangasalnama" placeholder="" disabled>
         <input type="hidden" id="input_detailkoreksi_gudangasal">
       </div>
-      <div class="ttb-field ttb-f-alamatasal">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Asal"
-          class="form-control text-left" id="input_detailkoreksi_alamatGudangAsal" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-tujuan">
         <label>Gudang Tujuan</label>
         <input type="text" class="form-control text-left" id="input_detailkoreksi_gudangtujuannama" placeholder="" disabled>
         <input type="hidden" id="input_detailkoreksi_gudangtujuan">
       </div>
-      <div class="ttb-field ttb-f-alamattujuan">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Tujuan"
-          class="form-control text-left" id="input_detailkoreksi_alamatGudangTujuan" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-ket">
         <label>Keterangan</label>
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Keterangan"
-          class="form-control" id="input_detailkoreksi_keterangan" disabled></textarea>
+        <input type="text" class="form-control text-left" id="input_detailkoreksi_keterangan" disabled placeholder="Keterangan">
       </div>
     </div>
         <div class="container-fluid mt-4" style="overflow-x: auto; padding:0; margin:0;">
@@ -755,23 +642,14 @@
         <input type="text" class="form-control text-left" id="input_detail_gudangasalnama" placeholder="" disabled>
         <input type="hidden" id="input_detail_gudangasal">
       </div>
-      <div class="ttb-field ttb-f-alamatasal">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Asal"
-          class="form-control text-left" id="input_detail_alamatGudangAsal" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-tujuan">
         <label>Gudang Tujuan</label>
         <input type="text" class="form-control text-left" id="input_detail_gudangtujuannama" placeholder="" disabled>
         <input type="hidden" id="input_detail_gudangtujuan">
       </div>
-      <div class="ttb-field ttb-f-alamattujuan">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Alamat Gudang Tujuan"
-          class="form-control text-left" id="input_detail_alamatGudangTujuan" disabled></textarea>
-      </div>
       <div class="ttb-field ttb-f-ket">
         <label>Keterangan</label>
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Keterangan"
-          class="form-control" id="input_detail_keterangan" disabled></textarea>
+        <input type="text" class="form-control text-left" id="input_detail_keterangan" disabled placeholder="Keterangan">
       </div>
     </div>
         <div class="container-fluid mt-4" style="overflow-x: auto; padding:0; margin:0;">
@@ -1331,17 +1209,72 @@ function onChangeHeader (field , idvalue) {
 }
 
 
+/* Edit item inline: tombol pensil mengubah sel Qty jadi input dan sel Action jadi ✓ / ✕.
+ * Hanya Qty yang bisa diubah, dan hanya satu baris yang diedit pada satu waktu. */
+var ttbEditIndex = -1; // index baris yang sedang diedit, -1 = tidak ada
+
+// Satu-satunya tempat baris item halaman Edit dibuat.
+function ttbRenderKoreksiRows () {
+  ttbEditIndex = -1;
+  let rowTable = "";
+  dataTableKoreksi.forEach((item, i) => {
+    rowTable += `<tr>
+      <td>${item.KODEBRG}</td>
+      <td>${item.NAMABRG}</td>
+      <td class="text-right">${formatAngka((parseFloat(item.QNT) || 0).toFixed(2))}</td>
+      <td class="text-center">${item.SAT_1}</td>
+      <td class="text-center">
+        <div class="action-buttons">
+          <button class="btn btn-action-sm btn-action-success" type="button" title="Edit" onclick="buttonKoreksiEditItem(${i})"><i class="bi bi-pen"></i></button>
+        </div>
+      </td>
+    </tr>`;
+  });
+  document.getElementById("koreksiTableData").innerHTML = rowTable;
+}
+
+// Menutup baris input yang sedang terbuka (kalau ada).
+function ttbInlineTutup () {
+  if (ttbEditIndex >= 0) ttbRenderKoreksiRows();
+}
+
+// Enter = Simpan, Esc = Batal.
+function ttbInlineKey (e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (e.repeat) return;
+    submitKoreksiEdit();
+  } else if (e.key === "Escape") {
+    e.preventDefault();
+    e.stopPropagation();
+    ttbInlineTutup();
+  }
+}
+
 function buttonKoreksiEditItem (i) {
-  let barang = dataTableKoreksi[i];
+  ttbInlineTutup();
+
+  // Cari <tr>-nya SETELAH ttbInlineTutup(): kalau ada baris lain yang sedang diedit,
+  // tbody baru saja digambar ulang.
+  const tr = document.querySelectorAll("#koreksiTableData > tr")[i];
+  const barang = dataTableKoreksi[i];
+  if (!tr || !barang) return;
   barangKoreksiEdit = barang;
 
-  document.getElementById("KoreksiEditKodeBrg").value = barang.KODEBRG;
-  document.getElementById("KoreksiEditNamaBrg").value = barang.NAMABRG;
+  // Hanya sel Qty dan Action yang jadi input; Sat ikut NOSAT supaya terlihat satuan yang diisi.
+  tr.classList.add("dph-inline-row");
+  tr.cells[2].innerHTML = `<input id="KoreksiEditInputQty" type="text" inputmode="decimal" class="form-control form-control-sm dph-inline-inp dph-inline-num text-right" aria-label="Qty" oninput="formatAngkaKetik(this)" onblur="formatAngkaInput(this)" onkeydown="ttbInlineKey(event)">`;
+  tr.cells[3].textContent = barang.NOSAT == 1 ? barang.SAT_1 : barang.SAT_2;
+  tr.cells[4].innerHTML = `<div class="action-buttons">
+    <button type="button" class="btn btn-action-sm btn-action-success" title="Simpan" onclick="submitKoreksiEdit()"><i class="bi bi-check2"></i></button>
+    <button type="button" class="btn btn-action-sm btn-action-danger" title="Batal" onclick="ttbInlineTutup()"><i class="bi bi-x"></i></button>
+  </div>`;
+  ttbEditIndex = i;
 
-  document.getElementById("KoreksiEditInputQty").value = formatAngka((parseFloat(barang.QNT) || 0).toFixed(2));
-  document.getElementById("KoreksiEditInputSat").value = barang.NOSAT == 1 ? barang.SAT_1 : barang.SAT_2;
-
-  $('#formKoreksiEdit').show();
+  const qty = document.getElementById("KoreksiEditInputQty");
+  qty.value = formatAngka((parseFloat(barang.QNT) || 0).toFixed(2));
+  qty.focus();
+  qty.select();
 }
 
 function refreshDataTableKoreksi (nobukti) {
@@ -1365,24 +1298,7 @@ function refreshDataTableKoreksi (nobukti) {
       }
 
       dataTableKoreksi = res;
-
-      let rowTable = "";
-
-      res.forEach((item, i) => {
-        rowTable += `<tr>
-          <td>${item.KODEBRG}</td>
-          <td>${item.NAMABRG}</td>
-          <td class="text-right">${item.QNT ? parseFloat(item.QNT).toLocaleString() : '0.00'}</td>
-          <td class="text-center">${item.SAT_1}</td>
-          <td class="text-center">
-            <div class="action-buttons">
-              <button class="btn btn-action-sm btn-action-success" type="button" onclick="buttonKoreksiEditItem(${i})"><i class="bi bi-pen"></i></button>
-            </div>
-          </td>
-        </tr>`;
-      });
-
-      document.getElementById("koreksiTableData").innerHTML = rowTable;
+      ttbRenderKoreksiRows();
 
       let header = res[0];
       let tanggal = "";
@@ -1393,11 +1309,7 @@ function refreshDataTableKoreksi (nobukti) {
       $("#input_koreksi_nobukti").val(header.NOBUKTI);
       $("#input_gudangasal_nama").val(header.NamagdgAsal || '');
       $("#input_gudangtujuan_nama").val(header.NamagdgTujuan || '');
-      $("#input_koreksi_alamatGudangAsal").val(header.AlamatGdgAsal || '');
-      $("#input_koreksi_alamatGudangTujuan").val(header.AlamatGdgTujuan || '');
       $("#input_koreksi_keterangan").val(header.NOTE || '');
-
-      buttonKoreksiItemBatal();
     },
     error: function (err) {
       console.error(err);
@@ -1573,17 +1485,11 @@ function submitKoreksiEdit () {
 }
 
 
-function buttonKoreksiItemBatal () {
-
-  $('.showhideitem').hide();
-}
-
-
 function buttonKoreksi (nobukti) {
   console.log('buttonKoreksi', nobukti);
 
   let akses = $("#akses_iskoreksi").val();
-  $('.showhideitem').hide();
+  ttbInlineTutup();
 
   if (!Number(akses)) {
     alertify.warning('No access');
@@ -1618,29 +1524,12 @@ function buttonKoreksi (nobukti) {
       dataTableKoreksi = res;
 
       // Isi Tabel Item
-      let rowTable = "";
-      res.forEach((item, i) => {
-        rowTable += `<tr>
-          <td>${item.KODEBRG}</td>
-          <td>${item.NAMABRG}</td>
-          <td class="text-right">${parseFloat(item.QNT).toLocaleString()}</td>
-          <td class="text-center">${item.SAT_1}</td>
-          <td class="text-center">
-            <div class="action-buttons">
-              <button class="btn btn-action-sm btn-action-success" type="button" onclick="buttonKoreksiEditItem(${i})"><i class="bi bi-pen"></i></button>
-            </div>
-          </td>
-        </tr>`;
-      });
-
-      $("#koreksiTableData").html(rowTable);
+      ttbRenderKoreksiRows();
 
       // Isi Form Header
       $("#input_koreksi_nobukti").val(data.NOBUKTI);
       $("#input_gudangasal_nama").val(data.NamagdgAsal || '');
       $("#input_gudangtujuan_nama").val(data.NamagdgTujuan || '');
-      $("#input_koreksi_alamatGudangAsal").val(data.AlamatGdgAsal || '');
-      $("#input_koreksi_alamatGudangTujuan").val(data.AlamatGdgTujuan || '');
       $("#input_koreksi_keterangan").val(data.NOTE || '');
 
       const tanggal = data.TANGGAL ? data.TANGGAL.split(" ")[0] : "";
@@ -1659,7 +1548,7 @@ function buttonKoreksi (nobukti) {
 function buttonDetailKoreksi (nobukti) {
   console.log('buttonDetailKoreksi', nobukti);
 
-  $('.showhideitem').hide();
+  ttbInlineTutup();
 
   let _token = $("#_token").val();
 
@@ -1700,8 +1589,6 @@ function buttonDetailKoreksi (nobukti) {
       $("#input_detailkoreksi_gudangtujuan").val(data.GdgTujuan || '');
       $("#input_detailkoreksi_gudangasalnama").val(data.NamagdgAsal || '');
       $("#input_detailkoreksi_gudangtujuannama").val(data.NamagdgTujuan || '');
-      $("#input_detailkoreksi_alamatGudangAsal").val(data.AlamatGdgAsal || '');
-      $("#input_detailkoreksi_alamatGudangTujuan").val(data.AlamatGdgTujuan || '');
       $("#input_detailkoreksi_keterangan").val(data.NOTE || '');
 
       const tanggal = data.TANGGAL ? data.TANGGAL.split(" ")[0] : "";
@@ -1720,7 +1607,7 @@ function buttonDetailKoreksi (nobukti) {
 function buttonDetailTransferBarang (nobukti) {
   console.log('buttonDetailTransferBarang', nobukti);
 
-  $('.showhideitem').hide();
+  ttbInlineTutup();
 
   let _token = $("#_token").val();
 
@@ -1766,8 +1653,6 @@ function buttonDetailTransferBarang (nobukti) {
       $("#input_detail_gudangtujuan").val(data.GdgTujuan || '');
       $("#input_detail_gudangasalnama").val(data.NamagdgAsal || '');
       $("#input_detail_gudangtujuannama").val(data.NamagdgTujuan || '');
-      $("#input_detail_alamatGudangAsal").val(data.AlamatGdgAsal || '');
-      $("#input_detail_alamatGudangTujuan").val(data.AlamatGdgTujuan || '');
       $("#input_detail_keterangan").val(data.NOTE || '');
       $("#input_detail_tanggal").val(data.TANGGAL ? data.TANGGAL.split(" ")[0] : '');
 
@@ -1897,9 +1782,7 @@ function buttonAdd (nobukti) {
 
       // Header: gudang asal/tujuan sama untuk semua item satu transfer — ambil dari baris pertama.
       $("#input_add_gudangAsal").val(res[0].NamagdgAsal || '');
-      $("#input_add_alamatGudangAsal").val(res[0].AlamatGdgAsal || '');
       $("#input_add_gudangTujuan").val(res[0].NamagdgTujuan || '');
-      $("#input_add_alamatGudangTujuan").val(res[0].AlamatGdgTujuan || '');
       $("#input_add_keterangan").val('');
 
       let rowTable = "";
@@ -2047,6 +1930,7 @@ function setNewNoBukti () {
 
 
 function buttonCloseForm () {
+  ttbInlineTutup();
   $('.mainpage').hide();
   // $('#page2').hide();
   $('#page1').show();

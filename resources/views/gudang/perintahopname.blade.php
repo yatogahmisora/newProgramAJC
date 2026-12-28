@@ -1702,41 +1702,17 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer">
+                    <div class="modal-footer" id="contentContainer">
                         <button
                             type="button"
-                            class="btn btn-danger"
-                            style="
-                                height: 30px;
-                                padding: 4px 12px;
-                                border-radius: 20px;
-                                font-size: 0.75rem;
-                                font-weight: 600;
-                                text-transform: uppercase;
-                                transition:
-                                    background-color 0.3s,
-                                    box-shadow 0.3s;
-                                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                            "
+                            class="btn btn-danger btn-action-danger btn-pill-primary"
                             data-dismiss="modal"
                         >
                             Batal
                         </button>
                         <button
                             type="button"
-                            class="btn btn-chip-biru"
-                            style="
-                                height: 30px;
-                                padding: 4px 12px;
-                                border-radius: 20px;
-                                font-size: 0.75rem;
-                                font-weight: 600;
-                                text-transform: uppercase;
-                                transition:
-                                    background-color 0.3s,
-                                    box-shadow 0.3s;
-                                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                            "
+                            class="btn btn-action-primary btn-primary btn-pill-primary"
                             onclick="submitAddItem()"
                         >
                             Simpan

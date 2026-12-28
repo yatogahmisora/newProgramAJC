@@ -13,14 +13,6 @@
     "
     />
 
-    {{-- Modal pemilih Gudang/Barang disamakan persis dengan modal pemilih menu Kas -- lihat
-     public/css/picker-kas.css, sama seperti so.blade.php/perintahopname.blade.php. --}}
-    <link
-        rel="stylesheet"
-        href="{!! URL::asset('css/picker-kas.css') !!}?v={{ @filemtime(base_path('public/css/picker-kas.css')) ?: '1' }}
-    "
-    />
-
     {{-- Port 1:1 ke UI SO -- @extends newmasterTest (bukan lagi gudang.newmaster), po-toolbar
      dan report-table.js column engine untuk satu tabel (#tabel -- KRS Belum+Sudah
      Otorisasi digabung jadi satu tabel dengan filter Status, sama seperti merge di
@@ -124,8 +116,7 @@
 
         {{-- Tabel picker (bukan #tabel) yang dulu pakai thead bg-primary text-white -- diganti
                      abu-abu + teks gelap, sesuai UI baru yang sama di semua halaman. --}}
-        #tabel_add_list_merk thead th,
-        #tabel_add_list_barangall thead th {
+        #tabel_add_list_merk thead th {
             background: #f8f9fb !important;
             color: #6b7280 !important;
             font-size: 12px;
@@ -141,19 +132,7 @@
             white-space: nowrap;
         }
 
-        {{-- "+"-button picker Gudang/Barang dikonversi jadi click-anywhere-on-row, sama
-                     seperti konvensi so.blade.php/perintahopname.blade.php. --}}
-        .pick-row {
-            cursor: pointer;
-        }
-        .pick-row:hover {
-            background-color: #f5f3ff !important;
-        }
     </style>
-
-    {{-- Search bar hardcoded modal Barang All dihapus -- sekarang pakai satu-satunya
-     search box native DataTables (hasil pickerKasInit), lihat searchBarangAll()
-     di @section('js') yang sekarang diikat ke #tabel_add_list_barangall_filter input. --}}
 
     {{-- tampilan search bar 1 --}}
     <style>
@@ -655,328 +634,47 @@
                         </div>
                     </div>
 
-                    <div class="container-fluid">
-                        <hr />
+                    {{-- Tambah/edit item langsung di tabel (inline), sama seperti
+                         gudang/permintaanpemakaian.blade.php: baris Tambah di <tfoot>, baris Edit
+                         menggantikan <tr> item-nya. Lihat ksInlineRowHtml() di @section('js'). --}}
+                    <div class="row">
+                        <div class="col-md-12 text-right">
+                            <button
+                                id="buttonAddItem"
+                                type="button"
+                                class="btn btn-chip-biru"
+                                onclick="buttonAddItem()"
+                            >
+                                Tambah
+                            </button>
+                        </div>
                     </div>
 
-                    <div
-                        class="container-fluid mt-4"
-                        style="padding: 0; margin: 0"
-                    >
+                    <div class="container-fluid mt-4" style="padding: 0">
                         <div class="dph-table-outer">
                             <div class="dph-table-wrap">
                                 <table id="addTable" class="dph-tb">
-                                    <thead class="text-center">
+                                    <thead>
                                         <tr>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Kode Barang
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Nama Barang
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Sat
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Qty Debet
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Qty Kredit
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Harga
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Total
-                                            </th>
-                                            <th
-                                                style="padding: 4px 12px"
-                                                scope="col"
-                                            >
-                                                Actions
-                                            </th>
+                                            <th scope="col">Kode Barang</th>
+                                            <th scope="col">Nama Barang</th>
+                                            <th scope="col">Sat</th>
+                                            <th scope="col">Qty Debet</th>
+                                            <th scope="col">Qty Kredit</th>
+                                            <th scope="col">Harga</th>
+                                            <th scope="col">Total</th>
+                                            <th scope="col">Actions</th>
                                         </tr>
                                     </thead>
-
-                                    <tbody id="addTableData" class="">
+                                    <tbody id="addTableData">
                                         <tr>
                                             <td colspan="8" class="text-center">
                                                 Belum ada data
                                             </td>
                                         </tr>
                                     </tbody>
+                                    <tfoot id="addTableFoot"></tfoot>
                                 </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-12 mt-2 text-right">
-                        <button
-                            id="buttonAddItem"
-                            type="button"
-                            class="btn btn-chip-biru"
-                            onclick="buttonAddItem()"
-                        >
-                            Tambah
-                        </button>
-                    </div>
-
-                    <div id="formAddAdd" class="container-fluid showhideitem">
-                        <div class="col-12">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h4 id="labelAddItem">Add Item</h4>
-                                    <h4 id="labelEditItem">Edit Item</h4>
-                                </div>
-                            </div>
-
-                            <div class="row" style="margin-top: -10px">
-                                <div class="col-md-3">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Kode Brg</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="input-group form-group">
-                                                <input
-                                                    id="AddAddKodeBrg"
-                                                    type="text"
-                                                    class="form-control"
-                                                    onkeypress="
-                                                        onKeyPressBarang(event)
-                                                    "
-                                                />
-                                                <button
-                                                    id="buttonAddListBarang"
-                                                    type="button"
-                                                    onclick="
-                                                        buttonAddListBarang()
-                                                    "
-                                                    class="btn btn-chip-biru"
-                                                >
-                                                    <i class="bi bi-search"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Nama Brg</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="input-group form-group">
-                                                <input
-                                                    id="AddAddNamaBrg"
-                                                    type="text"
-                                                    class="form-control"
-                                                    disabled
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row" style="margin-top: -10px">
-                                
-                            </div>
-
-                            <div class="row" style="margin-top: -10px">
-                                <div class="col-md-3">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Qty Db</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-8"
-                                                    style="padding-right: 0px"
-                                                >
-                                                    <div
-                                                        class="input-group form-group"
-                                                    >
-                                                        <input
-                                                            id="AddAddQntDb"
-                                                            type="text"
-                                                            inputmode="decimal"
-                                                            class="form-control text-right"
-                                                            oninput="
-                                                                formatAngkaInput(
-                                                                    event,
-                                                                )
-                                                            "
-                                                            onblur="
-                                                                onchangeqntdb()
-                                                            "
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    class="col-md-4"
-                                                    style="padding-left: 0px"
-                                                >
-                                                    <div
-                                                        class="input-group form-group"
-                                                    >
-                                                        <input
-                                                            id="AddAddQntDbSat"
-                                                            type="text"
-                                                            class="form-control text-center"
-                                                            style="width: 5px"
-                                                            disabled
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-3">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Qty Cr</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <div class="row">
-                                                <div
-                                                    class="col-md-8"
-                                                    style="padding-right: 0px"
-                                                >
-                                                    <div
-                                                        class="input-group form-group"
-                                                    >
-                                                        <input
-                                                            id="AddAddQntCr"
-                                                            type="text"
-                                                            inputmode="decimal"
-                                                            class="form-control text-right"
-                                                            oninput="
-                                                                formatAngkaInput(
-                                                                    event,
-                                                                )
-                                                            "
-                                                            onblur="
-                                                                onchangeqntcr()
-                                                            "
-                                                        />
-                                                        <!-- <input id="AddAddQntCrSat" type="text" class="form-control" style="width: 5px"  disabled> -->
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    class="col-md-4"
-                                                    style="padding-left: 0px"
-                                                >
-                                                    <div
-                                                        class="input-group form-group"
-                                                    >
-                                                        <!-- <input id="AddAddQntCr" type="number" class="form-control text-right" > -->
-                                                        <input
-                                                            id="AddAddQntCrSat"
-                                                            type="text"
-                                                            class="form-control text-center"
-                                                            style="width: 5px"
-                                                            disabled
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row" style="margin-top: -10px">
-                                <div class="col-md-3">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Harga</label>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="col-4 text-right">
-
-          </div> -->
-                                        <div class="col-md-8">
-                                            <div class="input-group form-group">
-                                                <input
-                                                    id="AddAddHarga"
-                                                    type="text"
-                                                    inputmode="decimal"
-                                                    class="form-control text-right"
-                                                    oninput="
-                                                        formatAngkaInput(event)
-                                                    "
-                                                />
-                                                <!-- <input id="AddAddQntCrSat" type="text" class="form-control" style="width: 5px"  disabled> -->
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row mt-2" style="margin-top: 0">
-                            <div class="col-md-12 text-right mt-4" id="contentContainer">
-                                <button
-                                    type="button"
-                                    class="btn btn-danger btn-action-danger btn-pill-primary"
-                                    onclick="buttonAddBatal()"
-                                    >
-                                    Batal
-                                </button>
-
-                                <button
-                                    id="buttonSubmitAddItem"
-                                    type="button"
-                                    onclick="submitAddItem()"
-                                    class="btn btn-primary btn-action-primary btn-pill-primary"
-                                >
-                                    Simpan
-                                </button>
-
-                                <button
-                                    id="buttonSubmitEditItem"
-                                    type="button"
-                                    onclick="submitEditItem()"
-                                    class="btn btn-primary btn-action-primary btn-pill-primary"
-                                >
-                                    Simpan
-                                </button>
-
-                                <!-- <button id="buttonSubmitAddEdit" type="button" onclick="submitAddEdit()" class="btn btn-primary" >Edit</button> -->
                             </div>
                         </div>
                     </div>
@@ -1112,10 +810,6 @@
                         </div>
                     </div>
 
-                    <div class="container-fluid">
-                        <hr />
-                    </div>
-
                     <div
                         class="container-fluid mt-4"
                         style="padding: 0; margin: 0"
@@ -1211,21 +905,21 @@
     <!--  -->
 
     <!-- start modal add -->
+    {{-- Skin .rt-picker-v2 (public/css/report-table.css, dimuat layout newmasterTest), sama
+         seperti #formAddListItem di gudang/permintaanpemakaian.blade.php. Isi tabel Barang
+         diatur ksInitBarangTable(). --}}
     <div
-        class="modal fade"
+        class="modal fade rt-picker-v2"
         id="form"
         tabindex="-1"
         role="dialog"
         aria-labelledby="exampleModalLabel"
         aria-hidden="true"
     >
-        <div
-            class="modal-dialog modal-xl modal-dialo g-centered"
-            role="document"
-        >
-            <div id="" class="modal-content">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" id="exampleModalLabel"></h4>
+                    <h5 class="modal-title" id="exampleModalLabel">Pilih Barang</h5>
                     <button
                         type="button"
                         class="close"
@@ -1237,82 +931,18 @@
                 </div>
                 <div id="modalAddListBarang" class="showhidemodalbodyadd">
                     <div class="modal-body">
-                        <div class="container-fluid mt-4">
-                            <div class="row">
-                                <div
-                                    id="modalBodyAddAddListBarangAllTitle"
-                                    class="col-12"
-                                    style=""
-                                >
-                                    {{-- <h3>Barang All</h3> --}}
-                                </div>
-                            </div>
-                            <!-- <input type="hidden" name="noUrut" id="input_add_noUrut" value="" /> -->
-                            <div class="row">
-                                <div
-                                    class="col-12"
-                                    style="overflow: auto; margin-top: -10px"
-                                >
-                                    <!-- <div class="container-fluid"> -->
-                                    <table
-                                        id="tabel_add_list_barangall"
-                                        class="table table-bordered table-hover table-striped table-responsive-lg"
-                                    >
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th
-                                                    style="padding: 4px 12px"
-                                                    scope="col"
-                                                >
-                                                    Kode Barang
-                                                </th>
-                                                <th
-                                                    style="padding: 4px 12px"
-                                                    scope="col"
-                                                >
-                                                    Nama Barang
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody
-                                            id="tabel_data_add_list_barangall"
-                                            class="text-left"
-                                        >
-                                            @for ($i = 0; $i < count($listBarangAll); $i++)
-                                                <tr
-                                                    class="pick-row"
-                                                    onclick="buttonAddPickBarang('{{ $listBarangAll[$i]->Kodebrg }}')"
-                                                >
-                                                    <td>
-                                                        {{ $listBarangAll[$i]->Kodebrg }}
-                                                    </td>
-                                                    <td>
-                                                        {{ $listBarangAll[$i]->NamaBrg }}
-                                                    </td>
-                                                </tr>
-                                            @endfor
-                                        </tbody>
-                                    </table>
-                                    <!-- </div> -->
-                                    <!-- <button onclick="buttonSubKategori()">tes</button> -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <!-- <button type="button" class="btn btn-secondary" data-dismiss="modal" >Batal</button> -->
-                        {{-- <button type="button" class="btn btn-danger btn-lg"
-        style="
-        margin-top:-10px;
-        height: 30px;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        transition: background-color 0.3s, box-shadow 0.3s;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);"
-        onclick="buttonAddListBatal()">Batal</button> --}}
+                        <table
+                            id="tabel_add_list_barangall"
+                            class="table table-bordered table-striped"
+                        >
+                            <thead>
+                                <tr>
+                                    <th scope="col">Kode Barang</th>
+                                    <th scope="col">Nama Barang</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel_data_add_list_barangall"></tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -1416,19 +1046,6 @@
 
 @section ('js')
     <script src="{!! URL::asset('js/report-table.js') !!}?v={{ @filemtime(base_path('public/js/report-table.js')) ?: '1' }}"></script>
-    <script src="{!! URL::asset('js/picker-kas.js') !!}?v={{ @filemtime(base_path('public/js/picker-kas.js')) ?: '1' }}"></script>
-    {{-- Modal pemilih Gudang/Barang disamakan persis dengan modal pemilih menu Kas, pola
-     yang sama persis dengan perintahopname.blade.php/so.blade.php. --}}
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            jQuery("#form").addClass("picker-kas");
-            jQuery("#form .modal-footer .btn")
-                .filter(function () {
-                    return jQuery.trim(jQuery(this).text()) === "Batal";
-                })
-                .addClass("picker-kas-batal");
-        });
-    </script>
     <script type="text/javascript">
         let tipeform = "";
         let listData = [];
@@ -1438,38 +1055,40 @@
         let listBarang = [];
         let barangx = {};
 
-        /* ============ Separator ribuan untuk AddAddQntDb/AddAddQntCr/AddAddHarga ============
-         * Field-field ini sekarang type="text" (bukan type="number", yang tidak bisa
-         * menampilkan titik ribuan) + oninput="formatAngkaInput(event)" supaya tampilannya
-         * "12.312" / "123.123,50" gaya id-ID. Field disimpan sebagai STRING berformat di
-         * DOM, jadi setiap tempat yang baca .val() untuk perhitungan/submit WAJIB lewat
-         * parseAngka() dulu (buang titik ribuan, ganti koma desimal jadi titik) supaya
-         * Number(...) dan proses submit ke backend tetap dapat angka mentah yang benar --
-         * bukan string "12.312" yang kalau di-Number()-kan langsung akan salah jadi 12.312
-         * (dibaca sebagai 12 koma 312, bukan 12 ribu 312). */
+        /* ============ Angka di baris input (AddAddQntDb/AddAddQntCr/AddAddHarga) ============
+         * Format "1,250.00" (koma ribuan, titik desimal), sama dengan baris tersimpan
+         * (formatAngkaX()). Nilai di DOM berupa STRING berformat, jadi setiap tempat yang
+         * membaca .val() untuk hitungan/submit WAJIB lewat parseAngka() dulu. */
         function parseAngka(str) {
             if (str === undefined || str === null || str === "") {
                 return 0;
             }
-            let n = Number(String(str).replace(/\./g, "").replace(",", "."));
+            let n = Number(String(str).replace(/,/g, ""));
             return isNaN(n) ? 0 : n;
         }
 
         function formatAngkaDisplay(n, decimals) {
             decimals = decimals === undefined ? 2 : decimals;
-            return Number(n || 0).toLocaleString("id-ID", {
+            return Number(n || 0).toLocaleString("en-US", {
                 minimumFractionDigits: decimals,
                 maximumFractionDigits: decimals,
             });
         }
 
+        // Dipanggil oninput: pasang koma ribuan sambil mengetik, posisi kursor dipertahankan.
         function formatAngkaInput(e) {
             let el = e.target;
-            let parts = el.value.replace(/[^\d,]/g, "").split(",");
-            let intPart = parts[0].replace(/^0+(?=\d)/, "");
-            let decPart = parts.length > 1 ? parts.slice(1).join("").slice(0, 2) : null;
-            let formattedInt = intPart ? Number(intPart).toLocaleString("id-ID") : "";
-            el.value = decPart !== null ? formattedInt + "," + decPart : formattedInt;
+            let dariKanan = el.value.length - el.selectionStart;
+            let parts = el.value.replace(/[^\d.]/g, "").split(".");
+            let intPart = parts[0]
+                .replace(/^0+(?=\d)/, "")
+                .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            el.value =
+                parts.length > 1
+                    ? (intPart || "0") + "." + parts.slice(1).join("").slice(0, 2)
+                    : intPart;
+            let pos = Math.max(0, el.value.length - dariKanan);
+            el.setSelectionRange(pos, pos);
         }
 
         /* ============ Header tabel interaktif (window.ReportTable) ============
@@ -1913,95 +1532,165 @@
 
             loadGudangOptions();
 
-            {{-- Box "Search:" bawaan DataTables di modal Barang All dibuat ulang setiap
-                           pickerKasInit() memanggil .destroy(), jadi diikat via delegated event
-                           supaya tetap jalan walau elemennya diganti. --}}
-            {{-- keyup dipakai (bukan keypress) -- input bawaan DataTables type="search"
-                           tidak selalu memicu event keypress saat Enter ditekan di semua browser. --}}
-            $(document).on(
-                "keyup",
-                "#tabel_add_list_barangall_filter input",
-                searchBarangAll,
-            );
+            $("#form").on("shown.bs.modal", function () {
+                if (ksBarangPending) ksInitBarangTable(ksBarangPending);
+            });
         });
 
+        // Ambil daftar barang dari server ke listBarang. Mengembalikan false kalau gagal.
+        function ksCariBarang(search) {
+            let ok = false;
+            $.ajax({
+                url: "{!! url('koreksistocklistbarang') !!}",
+                type: "post",
+                async: false,
+                data: {
+                    search,
+                    _token: $("#_token").val(),
+                    gudang: $("#input_add_gudang").val(),
+                },
+                success: function (res) {
+                    listBarang = Array.isArray(res) ? res : [];
+                    ok = true;
+                },
+                error: function (err) {
+                    console.log(err);
+                    alertify.warning("Terjadi kesalahan saat mencari data barang");
+                },
+            });
+            return ok;
+        }
+
+        // Enter di Kode Barang (baris Tambah): satu hasil langsung dipilih, selain itu buka picker.
         function onKeyPressBarang(e) {
-            if (e.which === 13) {
-                let _token = $("#_token").val();
-                let kodebrg = $("#AddAddKodeBrg").val();
-                let search = kodebrg;
-                console.log(search);
-                let gudang = $("#input_add_gudang").val();
+            if (e.which !== 13) return;
+            e.preventDefault();
 
-                $.ajax({
-                    url: "{!! url('koreksistocklistbarang') !!}",
-                    type: "post",
-                    async: false,
-                    data: {
-                        search,
-                        _token,
-                        gudang,
-                    },
-                    success: function (res) {
-                        console.log(res);
-                        listBarang = res;
-                        let rowTable = "";
-
-                        if (res.length == 1) {
-                            buttonAddPickBarang(0, 1);
-                            $("#AddAddQntDb").focus();
-                            return;
-                        }
-
-                        res.forEach((item, i) => {
-                            rowTable += `
-                  <tr class="pick-row" onclick="buttonAddPickBarang('${i}')">
-                    <td>${item.KodeBrg}</td>
-                    <td>${item.NamaBrg}</td>
-
-                </tr>
-                `;
-                        });
-                        document.getElementById(
-                            "tabel_data_add_list_barangall",
-                        ).innerHTML = rowTable;
-                        pickerKasInit("tabel_add_list_barangall", {
-                            order: [[0, "asc"]],
-                        });
-
-                        document.getElementById("exampleModalLabel").innerHTML =
-                            "Barang";
-                        $(".showhidemodalbodyadd").hide();
-                        $("#modalAddListBarang").show();
-
-                        $("#form").modal("toggle");
-                    },
-                });
+            let search = $("#AddAddKodeBrg").val().trim();
+            if (!search) {
+                alertify.warning("Ketik kode atau nama barang terlebih dahulu");
+                return;
             }
+            if (!ksCariBarang(search)) return;
+
+            if (listBarang.length == 1) {
+                buttonAddPickBarang(0, 1);
+                return;
+            }
+            ksOpenBarangPicker(search, "Tidak ada data");
         }
 
         function buttonAddBatal() {
-            $(".showhideitem").hide();
+            ksInlineTutup();
         }
 
-        function onchangeqntdb() {
-            let qnt = parseAngka($("#AddAddQntDb").val());
-            if (qnt == 0) {
-                document.getElementById("AddAddQntCr").disabled = false;
-            } else {
-                document.getElementById("AddAddQntCr").disabled = true;
+        /* ============ Tambah/edit item inline di #addTable ============
+         * ID input lama (#AddAdd*) dipertahankan supaya submitAddItem()/submitEditItem() tetap
+         * bekerja. Hanya satu baris input yang ada pada satu waktu: baris Tambah di <tfoot>
+         * (tidak ikut tergambar ulang), baris Edit menggantikan <tr> item di <tbody>. */
+        var ksInlineEditIndex = -1;
+
+        function ksRenderItemRows() {
+            ksInlineEditIndex = -1;
+            let rowTable = "";
+            listData.forEach((item, i) => {
+                rowTable += `
+                  <tr>
+                    <td>${item.kodebrg}</td>
+                    <td>${item.namaBrg}</td>
+                    <td class="text-center">${item.Satuan}</td>
+                    <td class="text-right">${formatAngkaX(item.Qntdb)}</td>
+                    <td class="text-right">${formatAngkaX(item.QntCr)}</td>
+                    <td class="text-right">${formatAngkaX(item.Harga)}</td>
+                    <td class="text-right">${formatAngkaX(item.Total)}</td>
+                    <td class="text-center"><div class="action-buttons">
+                      <button class="btn-action-sm btn-action-success" type="button" onclick="buttonEditItem(${i})"><i class="bi bi-pen"></i></button>
+                      <button class="btn-action-sm btn-action-danger" type="button" onclick="buttonDeleteItem(${i})"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>`;
+            });
+            if (!listData.length) {
+                rowTable = `<tr><td colspan="8" class="text-center">Belum ada data</td></tr>`;
+            }
+            document.getElementById("addTableData").innerHTML = rowTable;
+        }
+
+        // Mode Edit: Kode Barang cuma input terkunci tanpa tombol cari.
+        function ksInlineRowHtml(mode) {
+            const edit = mode === "edit";
+            const kode = edit
+                ? `<input id="AddAddKodeBrg" type="text" class="form-control form-control-sm dph-inline-inp" aria-label="Kode Barang" disabled>`
+                : `<div class="input-group input-group-sm flex-nowrap">
+                    <input id="AddAddKodeBrg" type="text" class="form-control dph-inline-inp" placeholder="Kode Barang" autocomplete="off" aria-label="Kode Barang" onkeypress="onKeyPressBarang(event)" onkeydown="ksInlineKey(event, 'add', true)">
+                    <button id="buttonAddListBarang" type="button" onclick="buttonAddListBarang()" class="btn btn-chip-biru" title="Cari Barang"><i class="bi bi-search"></i></button>
+                  </div>`;
+            const angka = (id, label) =>
+                `<input id="${id}" type="text" inputmode="decimal" value="0.00" class="form-control form-control-sm dph-inline-inp dph-inline-num text-right" aria-label="${label}" oninput="formatAngkaInput(event); ksInlineHitung()" onblur="ksInlineRapikan(this)" onkeydown="ksInlineKey(event, '${mode}')">`;
+            return `
+                <td>${kode}</td>
+                <td><input id="AddAddNamaBrg" type="text" class="form-control form-control-sm dph-inline-inp" aria-label="Nama Barang" disabled></td>
+                <td><input id="AddAddQntDbSat" type="text" class="form-control form-control-sm dph-inline-inp text-center" style="min-width: 60px" aria-label="Satuan" disabled></td>
+                <td>${angka("AddAddQntDb", "Qty Debet")}</td>
+                <td>${angka("AddAddQntCr", "Qty Kredit")}</td>
+                <td>${angka("AddAddHarga", "Harga")}</td>
+                <td id="AddAddTotal" class="text-right">0.00</td>
+                <td class="text-center"><div class="action-buttons">
+                  <button type="button" class="btn-action-sm btn-action-success" title="Simpan" onclick="${edit ? "submitEditItem()" : "submitAddItem()"}"><i class="bi bi-check2"></i></button>
+                  <button type="button" class="btn-action-sm btn-action-danger" title="Batal" onclick="buttonAddBatal()"><i class="bi bi-x"></i></button>
+                </div></td>`;
+        }
+
+        function ksInlineTutup() {
+            document.getElementById("addTableFoot").innerHTML = "";
+            // Baris yang sedang diedit dikembalikan jadi baris biasa.
+            if (ksInlineEditIndex >= 0) ksRenderItemRows();
+        }
+
+        function ksInlineFokus(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollIntoView({ block: "nearest" });
+            el.focus();
+            el.select();
+        }
+
+        // Enter = Simpan, Esc = Batal. Di Kode Barang (escOnly) Enter mencari barang, lihat
+        // onKeyPressBarang(). preventDefault: Enter yang sama jangan sampai ke input baru yang
+        // langsung difokus setelah simpan.
+        function ksInlineKey(e, mode, escOnly = false) {
+            if (e.key === "Enter" && !escOnly) {
+                e.preventDefault();
+                if (e.repeat) return;
+                if (mode === "edit") submitEditItem();
+                else submitAddItem();
+            } else if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                buttonAddBatal();
             }
         }
 
-        function onchangeqntcr() {
-            let qnt = parseAngka($("#AddAddQntCr").val());
-            if (qnt == 0) {
-                document.getElementById("AddAddQntDb").disabled = false;
-                document.getElementById("AddAddHarga").disabled = false;
-            } else {
-                document.getElementById("AddAddQntDb").disabled = true;
-                document.getElementById("AddAddHarga").disabled = true;
-            }
+        // Debet dan Kredit saling mengunci; Kredit juga mengunci Harga. Total = rumus server
+        // (Qntdb - QntCr) * Harga.
+        function ksInlineHitung() {
+            const db = document.getElementById("AddAddQntDb");
+            const cr = document.getElementById("AddAddQntCr");
+            const harga = document.getElementById("AddAddHarga");
+            if (!db || !cr || !harga) return;
+
+            const qntdb = parseAngka(db.value);
+            const qntcr = parseAngka(cr.value);
+            cr.disabled = qntdb != 0;
+            db.disabled = qntcr != 0;
+            harga.disabled = qntcr != 0;
+            document.getElementById("AddAddTotal").textContent = formatAngkaX(
+                (qntdb - qntcr) * parseAngka(harga.value),
+            );
+        }
+
+        function ksInlineRapikan(el) {
+            el.value = formatAngkaDisplay(parseAngka(el.value));
+            ksInlineHitung();
         }
 
         function buttonAddListBatal() {
@@ -2579,7 +2268,7 @@
                 tempPrintStr += `<tbody border="1">`;
                 item.forEach((itemSub, j) => {
                     // Jumlah = Qty Debet * Harga ATAU Qty Kredit * Harga. Salah satu dari Qntdb/QntCr
-                    // selalu 0 (lihat onchangeqntdb/onchangeqntcr), jadi cukup ambil yang tidak 0.
+                    // selalu 0 (lihat ksInlineHitung), jadi cukup ambil yang tidak 0.
                     let qtyJumlah =
                         parseFloat(itemSub.Qntdb) || parseFloat(itemSub.QntCr) || 0;
                     let jumlah = qtyJumlah * (parseFloat(itemSub.Harga) || 0);
@@ -2711,18 +2400,12 @@
                 return;
             }
 
-            $("#labelAddItem").show();
-            $("#labelEditItem").hide();
-            $("#buttonSubmitAddItem").show();
-            $("#buttonSubmitEditItem").hide();
-            lockFormAddItem(false);
-            cleanFormAddItem();
-            document.getElementById("AddAddKodeBrg").disabled = false;
-
-            document.getElementById("AddAddQntCr").disabled = false;
-            document.getElementById("AddAddQntDb").disabled = false;
-
-            $(".showhideitem").show();
+            ksInlineTutup();
+            // Barang dari baris sebelumnya jangan sampai lolos cek di submitAddItem().
+            barangx = {};
+            document.getElementById("addTableFoot").innerHTML =
+                `<tr class="dph-inline-row">${ksInlineRowHtml("add")}</tr>`;
+            ksInlineFokus("AddAddKodeBrg");
         }
 
         function refreshDataTableDetail(nobukti) {
@@ -3045,10 +2728,11 @@
 
                         tipeform = "edit";
                         loadAll();
-                        $(".showhideitem").hide();
+                        ksInlineTutup();
                         lockForm();
-                        // $("#formAddItem").modal('toggle');
                         buttonKoreksi(nobukti);
+                        // Baris Tambah kosong lagi untuk item berikutnya.
+                        if (listData.length) buttonAddItem();
                     }
                     if (res == 2) {
                         setNewNoBukti();
@@ -3138,49 +2822,69 @@
             document.getElementById("input_add_gudang").disabled = value;
         }
 
-        {{-- Dulu diikat ke box search hardcoded (#input_search_barang_all) yang terpisah
-                     dari box "Search:" bawaan DataTables di modal ini -- sekarang diikat langsung
-                     ke box bawaan itu (#tabel_add_list_barangall_filter input), lihat binding
-                     delegated di $(document).ready() di bawah. --}}
-        function searchBarangAll(e) {
-            let _token = $("#_token").val();
-            if (e.which == 13) {
-                console.log("enter");
+        /* Picker Barang (#form) - tampilan sama seperti #formAddListItem di
+         * gudang/permintaanpemakaian.blade.php. DataTables mengelola datanya; kotak Search-nya
+         * sekaligus kotak cari ke server (Enter -> searchBarangAll()). `data` SELALU listBarang,
+         * array yang sama yang dibaca buttonAddPickBarang(index). */
+        var ksBarangPending = null;
 
-                let search = e.target.value;
-                let gudang = $("#input_add_gudang").val();
-
-                $.ajax({
-                    url: "{!! url('koreksistocklistbarang') !!}",
-                    type: "post",
-                    async: false,
-                    data: {
-                        search,
-                        _token,
-                        gudang,
-                    },
-                    success: function (res) {
-                        console.log(res);
-                        listBarang = res;
-                        let rowTable = "";
-                        res.forEach((item, i) => {
-                            rowTable += `
-                  <tr class="pick-row" onclick="buttonAddPickBarang('${i}')">
-                    <td>${item.KodeBrg}</td>
-                    <td>${item.NamaBrg}</td>
-                </tr>
-                `;
-                        });
-
-                        document.getElementById(
-                            "tabel_data_add_list_barangall",
-                        ).innerHTML = rowTable;
-                        pickerKasInit("tabel_add_list_barangall", {
-                            order: [[0, "asc"]],
-                        });
-                    },
-                });
+        // opsi: { term, pesan }. Ditunda sampai modal tampil supaya lebar kolom terukur benar.
+        function ksInitBarangTable(opsi) {
+            if (!$("#tabel_add_list_barangall").is(":visible")) {
+                ksBarangPending = opsi;
+                return;
             }
+            ksBarangPending = null;
+
+            let $t = $("#tabel_add_list_barangall");
+            if ($.fn.DataTable.isDataTable($t)) {
+                $t.DataTable().clear().destroy();
+            }
+            // destroy() tidak menghapus lebar px yang ditulis DataTables.
+            $t.css("width", "").children("colgroup").remove();
+            $t.find("thead th").css("width", "");
+
+            $t.DataTable({
+                data: listBarang,
+                deferRender: true,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "Semua"]],
+                dom: 'lfr<"rt-picker-scroll"t><"rt-picker-bawah"ip>',
+                order: [[0, "asc"]],
+                language: {
+                    lengthMenu: "Tampilkan _MENU_",
+                    emptyTable: opsi.pesan,
+                    zeroRecords: "Tidak ada data yang cocok dengan pencarian",
+                },
+                columns: [
+                    { data: "KodeBrg", render: $.fn.dataTable.render.text() },
+                    { data: "NamaBrg", render: $.fn.dataTable.render.text() },
+                ],
+                createdRow: function (row, data, dataIndex) {
+                    row.className = "pick-row";
+                    row.setAttribute("onclick", `buttonAddPickBarang(${dataIndex})`);
+                },
+            });
+
+            $("#tabel_add_list_barangall_filter input")
+                .val(opsi.term || "")
+                .on("keypress", searchBarangAll)
+                .trigger("focus");
+        }
+
+        function ksOpenBarangPicker(term, pesan) {
+            $(".showhidemodalbodyadd").hide();
+            $("#modalAddListBarang").show();
+            $("#form").modal("show");
+            ksInitBarangTable({ term, pesan });
+        }
+
+        // Enter di kotak Search picker -> cari ke server.
+        function searchBarangAll(e) {
+            if (e.which !== 13) return;
+            e.preventDefault();
+            let term = e.target.value.trim();
+            if (ksCariBarang(term)) ksInitBarangTable({ term, pesan: "Tidak ada data" });
         }
 
         function buttonAddListBarang() {
@@ -3189,42 +2893,32 @@
                 alertify.warning("Pilih gudang");
                 return;
             }
-
-            console.log("buttonAddListBarang");
-            document.getElementById("exampleModalLabel").innerHTML = "Barang";
-            $(".showhidemodalbodyadd").hide();
-            $("#modalAddListBarang").show();
-
-            document.getElementById("tabel_data_add_list_barangall").innerHTML = "";
-            pickerKasInit("tabel_add_list_barangall", { order: [[0, "asc"]] });
-
-            $("#form").modal("toggle");
-
-            document
-                .getElementById("modalBodyAddAddListBarangAllTitle")
-                .scrollIntoView();
-
-            $("#form").on("shown.bs.modal", function () {
-                $("#tabel_add_list_barangall_filter input").trigger("focus");
-            });
+            listBarang = [];
+            ksOpenBarangPicker(
+                "",
+                "Ketik kode / nama barang di kotak Search, lalu tekan Enter",
+            );
         }
 
+        // x = 1: dipilih langsung dari Enter di Kode Barang, tanpa lewat picker.
         function buttonAddPickBarang(index, x = 0) {
-            let _token = $("#_token").val();
             barangx = listBarang[index];
 
             document.getElementById("AddAddKodeBrg").value = barangx.KodeBrg;
             document.getElementById("AddAddNamaBrg").value = barangx.NamaBrg;
-            document.getElementById("AddAddQntCrSat").value = barangx.Sat1;
             document.getElementById("AddAddQntDbSat").value = barangx.Sat1;
             document.getElementById("AddAddQntDb").value = formatAngkaDisplay(0);
             document.getElementById("AddAddQntCr").value = formatAngkaDisplay(0);
             document.getElementById("AddAddHarga").value = formatAngkaDisplay(0);
+            ksInlineHitung();
 
             if (x == 1) {
+                ksInlineFokus("AddAddQntDb");
                 return;
             }
-            $("#form").modal("toggle");
+            $("#form")
+                .one("hidden.bs.modal", () => ksInlineFokus("AddAddQntDb"))
+                .modal("hide");
         }
 
         function cleanFormAdd() {
@@ -3232,21 +2926,7 @@
             document.getElementById("input_add_keterangan").value = "";
             document.getElementById("input_add_gudang").value = "";
             document.getElementById("addTableData").innerHTML =
-                `<tr><td colspan=11 class="text-center">Belum ada data</td></tr>`;
-        }
-
-        function lockFormAddItem(value = false) {
-            document.getElementById("buttonAddListBarang").disabled = value;
-        }
-
-        function cleanFormAddItem() {
-            document.getElementById("AddAddKodeBrg").value = "";
-            document.getElementById("AddAddNamaBrg").value = "";
-            document.getElementById("AddAddQntCr").value = formatAngkaDisplay(0);
-            document.getElementById("AddAddQntDb").value = formatAngkaDisplay(0);
-            document.getElementById("AddAddQntCrSat").value = "";
-            document.getElementById("AddAddQntDbSat").value = "";
-            document.getElementById("AddAddHarga").value = formatAngkaDisplay(0);
+                `<tr><td colspan="8" class="text-center">Belum ada data</td></tr>`;
         }
 
         function refreshDataTable(nobukti) {
@@ -3275,34 +2955,7 @@
                     }
                     // dataTableAdd = res
 
-                    let rowTable = ``;
-                    listData.forEach((item, i) => {
-                        rowTable += `
-                          <tr>
-                            <td>${item.kodebrg}</td>
-                            <td>${item.namaBrg}</td>
-                            <td class="text-center">${item.Satuan}</td>
-                            <td class="text-right">${formatAngkaX(item.Qntdb)}</td>
-                            <td class="text-right">${formatAngkaX(item.QntCr)}</td>
-                            <td class="text-right">${formatAngkaX(item.Harga)}</td>
-                            <td class="text-right">${formatAngkaX(item.Total)}</td>
-                            <td class='text-center'><div class="action-buttons">
-                              <button class="btn-action-sm btn-action-success" type="button" onclick="buttonEditItem('${i}' )"><i class="bi bi-pen"></i></button>
-
-                              <button class="btn-action-sm btn-action-danger" type="button" onclick="buttonDeleteItem('${i}' )"><i class="bi bi-trash"></i></button>
-
-
-                            </div></td>
-
-
-                          </tr>
-
-                        `;
-
-                        // <button class="btn btn-success btn-sm" type="button" onclick="buttonAddEditItem(${i})"><i class="bi bi-pen"></i></button>
-                    });
-
-                    document.getElementById("addTableData").innerHTML = rowTable;
+                    ksRenderItemRows();
                     document.getElementById("input_add_nobukti").value =
                         listData[0].Nobukti;
                     document.getElementById("input_add_nourut").value =
@@ -3324,13 +2977,14 @@
         }
 
         function buttonDeleteItem(index) {
-            itemEdit = listData[index];
+            // Lokal, bukan itemEdit global: itemEdit milik baris yang mungkin sedang diedit.
+            let itemHapus = listData[index];
             let _token = $("#_token").val();
-            let kodebrg = itemEdit.kodebrg;
+            let kodebrg = itemHapus.kodebrg;
 
             alertify.confirm(
                 "Hapus Item",
-                "Apakah yakin ingin menghapus item " + itemEdit.kodebrg + " ?",
+                "Apakah yakin ingin menghapus item " + itemHapus.kodebrg + " ?",
                 function () {
                     let choice = "D";
                     let nobukti = $("#input_add_nobukti").val();
@@ -3345,7 +2999,7 @@
                     let satuan = "";
                     let qntsaldo = 0;
                     let selisih = 0;
-                    let urut = itemEdit.Urut;
+                    let urut = itemHapus.Urut;
                     let qntopname = 0;
                     let nosat = 1;
                     let isi = 1;
@@ -3385,7 +3039,7 @@
 
                                 tipeform = "edit";
                                 loadAll();
-                                $(".showhideitem").hide();
+                                ksInlineTutup();
                                 lockForm();
                                 // $("#formAddItem").modal('toggle');
                                 buttonKoreksi(nobukti);
@@ -3486,9 +3140,8 @@
 
                         tipeform = "edit";
                         loadAll();
-                        $(".showhideitem").hide();
+                        ksInlineTutup();
                         lockForm();
-                        // $("#formAddItem").modal('toggle');
                         buttonKoreksi(nobukti);
                     }
                 },
@@ -3500,44 +3153,30 @@
         }
 
         function buttonEditItem(index) {
-            itemEdit = {};
+            ksInlineTutup();
 
+            // Cari <tr>-nya SETELAH ksInlineTutup(): tbody mungkin baru digambar ulang.
+            const tr = document.querySelectorAll("#addTableData > tr")[index];
+            if (!tr || !listData[index]) return;
             itemEdit = listData[index];
-            console.log(itemEdit);
-            lockFormAddItem(true);
-            // return
-            $("#labelAddItem").hide();
-            $("#labelEditItem").show();
-            $("#buttonSubmitAddItem").hide();
-            $("#buttonSubmitEditItem").show();
+
+            tr.classList.add("dph-inline-row");
+            tr.innerHTML = ksInlineRowHtml("edit");
+            ksInlineEditIndex = index;
+
             document.getElementById("AddAddKodeBrg").value = itemEdit.kodebrg;
-
             document.getElementById("AddAddNamaBrg").value = itemEdit.namaBrg;
-            document.getElementById("AddAddQntCr").value = formatAngkaDisplay(
-                itemEdit.QntCr,
-            );
-            document.getElementById("AddAddQntCrSat").value = itemEdit.Satuan;
-            document.getElementById("AddAddQntDb").value = formatAngkaDisplay(
-                itemEdit.Qntdb,
-            );
             document.getElementById("AddAddQntDbSat").value = itemEdit.Satuan;
-            document.getElementById("AddAddHarga").value = formatAngkaDisplay(
-                itemEdit.Harga,
-            );
-            document.getElementById("AddAddKodeBrg").disabled = true;
+            document.getElementById("AddAddQntDb").value = formatAngkaDisplay(itemEdit.Qntdb);
+            document.getElementById("AddAddQntCr").value = formatAngkaDisplay(itemEdit.QntCr);
+            document.getElementById("AddAddHarga").value = formatAngkaDisplay(itemEdit.Harga);
+            ksInlineHitung();
 
-            if (Number(itemEdit.QntCr)) {
-                document.getElementById("AddAddQntCr").disabled = false;
-                document.getElementById("AddAddQntDb").disabled = true;
-            } else {
-                document.getElementById("AddAddQntCr").disabled = true;
-                document.getElementById("AddAddQntDb").disabled = false;
-            }
-
-            $(".showhideitem").show();
+            ksInlineFokus(Number(itemEdit.QntCr) ? "AddAddQntCr" : "AddAddQntDb");
         }
 
         function buttonKoreksi(nobukti) {
+            ksInlineTutup();
             tipeform = "edit";
             listData = [];
 
@@ -3559,24 +3198,24 @@
                     return;
                 } else {
                     $(".mainpage").hide();
-                    $(".showhideitem").hide();
                     $("#page2").show();
                 }
             }
         }
 
         function buttonAdd() {
+            ksInlineTutup();
             listData = [];
             tipeform = "add";
             cleanFormAdd();
             lockForm();
             setNewNoBukti();
             $(".mainpage").hide();
-            $(".showhideitem").hide();
             $("#page2").show();
         }
 
         function buttonCloseForm() {
+            ksInlineTutup();
             $(".mainpage").hide();
             // $('#page2').hide();
             $("#page1").show();

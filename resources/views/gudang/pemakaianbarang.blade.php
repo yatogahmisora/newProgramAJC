@@ -583,7 +583,7 @@
                         <div class="pbg-bar">
                             <div class="pbg-field">
                                 <label for="input_add_noout" class="mb-0"
-                                    >No Penerimaan</label
+                                    >No Perintah</label
                                 >
                                 <input
                                     type="text"
@@ -644,7 +644,7 @@
                                         <th scope="col">Qty</th>
                                         {{-- <th scope="col">Qty OS</th> --}}
                                         <th scope="col">Satuan</th>
-                                        <th scope="col">Qty Terima</th>
+                                        <th scope="col">Qty Pakai</th>
                                     </tr>
                                 </thead>
                                 <tbody id="addTableData" class="text-right">
@@ -2103,14 +2103,16 @@
 
                     let rowTable = "";
                     res.forEach((item, i) => {
+                        // let qnt = 0.0;
+                        // let qntos = 0.0;
+                        // if (item.QNT) {
+                        //     qnt = parseFloat(item.QNT).toFixed(2);
+                        // }
+                        // if (item.QntOS) {
+                        //     qntos = parseFloat(item.QntOS).toFixed(2);
+                        // }
                         let qnt = 0.0;
-                        let qntos = 0.0;
-                        if (item.QNT) {
-                            qnt = parseFloat(item.QNT).toFixed(2);
-                        }
-                        if (item.QntOS) {
-                            qntos = parseFloat(item.QntOS).toFixed(2);
-                        }
+                        qnt = parseFloat(item.QntOS).toFixed(2);
                         rowTable += `<tr class="text-left">
             <td>${item.KODEBRG}</td>
             <td>${item.NAMABRG}</td>
