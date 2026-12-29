@@ -150,17 +150,15 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)
   }
 
-  /* Header form page2/3/4/5: grid 4 kolom supaya baris sejajar.
-       baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
-       baris 2: Keterangan (selebar No Bukti s/d Tanggal)
+  /* Header form page2/3/4/5: grid 5 kolom sama lebar dalam satu baris:
+       No Bukti | Tanggal | Gudang Asal | Gudang Tujuan | Keterangan
      Label langsung di atas field (tanpa .form-group) supaya jaraknya rapat. */
   .ttb-header {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-areas:
-      "nobukti tanggal asal tujuan"
-      "ket     ket     .    .";
-    column-gap: 24px;
+      "nobukti tanggal asal tujuan ket";
+    column-gap: 16px;
     row-gap: 16px;
     align-items: start;
   }
@@ -333,7 +331,7 @@
   <div class="container-fluid">
     <input type="hidden" name="noUrut" id="input_add_nourut" value="" />
     <div class="modal-body" id="formBsGrid">
-      {{-- Header: grid 4 kolom (lihat .ttb-header) — sama di page2/3/4/5. Gudang read-only (ditentukan
+      {{-- Header: grid 5 kolom (lihat .ttb-header) — sama di page2/3/4/5. Gudang read-only (ditentukan
            oleh transfer yang diterima, diisi di buttonAdd() dari getDetail); Keterangan disimpan ke
            DBTRANSFER.NOTE dokumen terima lewat spAdd. --}}
       <div class="ttb-header">
@@ -405,7 +403,7 @@
 
   <div class="modal-body" id="formBsGrid">
     {{-- <input type="hidden" name="noUrut" id="input_koreksi_nourut" value="" /> --}}
-    {{-- Header: grid 4 kolom (lihat .ttb-header) — sama di page2/3/4/5. Keterangan editable,
+    {{-- Header: grid 5 kolom (lihat .ttb-header) — sama di page2/3/4/5. Keterangan editable,
          disimpan lewat onChangeHeader saat blur. --}}
     <div class="ttb-header">
       <input type="hidden" class="form-control" id="input_koreksi_nourut" placeholder="No Urut" disabled>
@@ -565,7 +563,7 @@
   </div>
 
   <div class="modal-body" id="formBsGrid">
-    {{-- Header: grid 4 kolom (lihat .ttb-header) — sama di page2/3/4/5. Semua read-only. --}}
+    {{-- Header: grid 5 kolom (lihat .ttb-header) — sama di page2/3/4/5. Semua read-only. --}}
     <div class="ttb-header">
       <input type="hidden" class="form-control" id="input_detailkoreksi_nourut" placeholder="No Urut" disabled>
       <div class="ttb-field ttb-f-nobukti">
@@ -626,7 +624,7 @@
   </div>
 
   <div class="modal-body" id="formBsGrid">
-    {{-- Header: grid 4 kolom (lihat .ttb-header) — sama di page2/3/4/5. Semua read-only. --}}
+    {{-- Header: grid 5 kolom (lihat .ttb-header) — sama di page2/3/4/5. Semua read-only. --}}
     <div class="ttb-header">
       <input type="hidden" class="form-control" id="input_detailkoreksi_nourut" placeholder="No Urut" disabled>
       <div class="ttb-field ttb-f-nobukti">

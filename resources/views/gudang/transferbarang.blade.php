@@ -271,22 +271,20 @@
   </style>
 {{-- end tampilan search modal barang all --}}
 
-{{-- Header form Add/Edit/Detail (#formBsGrid di page2) -- disamakan tampilan dan ukurannya
-     dengan .ttb-header milik gudang/terimatransferbarang.blade.php: label langsung di atas
-     field (bukan kolom label sempit terpisah seperti sebelumnya, yang bikin "Gdg Asal"
-     terpotong jadi dua baris), grid 4 kolom x 2 baris supaya baris Tanggal/Nama Gudang
-     Asal/Nama Gudang Tujuan sejajar. Beda dari terimatransferbarang: Gdg Asal/Tujuan di sini
-     tetap <select> (bukan input disabled) karena pada mode Tambah gudangnya memang harus
-     bisa dipilih user -- lockFormAdd()/unlockFormAdd() yang menonaktifkannya pada mode
-     Detail/Edit. --}}
+{{-- Header form Add/Edit (page2) dan Detail (page4) di #formBsGrid -- disamakan tampilan dan
+     ukurannya dengan .ttb-header milik gudang/terimatransferbarang.blade.php: label langsung di
+     atas field, grid 5 kolom sama lebar dalam satu baris:
+       No Bukti | Tanggal | Gudang Asal | Gudang Tujuan | Keterangan
+     Beda dari terimatransferbarang: Gdg Asal/Tujuan di page2 tetap <select> (bukan input
+     disabled) karena pada mode Tambah gudangnya memang harus bisa dipilih user --
+     lockFormAdd()/unlockFormAdd() yang menonaktifkannya pada mode Detail/Edit. --}}
 <style>
   #formBsGrid .tb-header {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-areas:
-      "nobukti asal       tujuan       ket"
-      "tanggal alamatasal alamattujuan ket";
-    column-gap: 24px;
+      "nobukti tanggal asal tujuan ket";
+    column-gap: 16px;
     row-gap: 16px;
     align-items: start;
   }
@@ -301,64 +299,11 @@
   #formBsGrid .tb-f-nobukti      { grid-area: nobukti; }
   #formBsGrid .tb-f-tanggal      { grid-area: tanggal; }
   #formBsGrid .tb-f-asal         { grid-area: asal; }
-  #formBsGrid .tb-f-alamatasal   { grid-area: alamatasal; }
   #formBsGrid .tb-f-tujuan       { grid-area: tujuan; }
-  #formBsGrid .tb-f-alamattujuan { grid-area: alamattujuan; }
-  #formBsGrid .tb-header .tb-f-ket {
-    grid-area: ket;
-    align-self: stretch;
-  }
-  #formBsGrid .tb-header .tb-f-ket textarea.form-control {
-    flex: 1 1 auto;
-    height: 100% !important;
-  }
-  #formBsGrid .tb-header .tb-f-alamatasal,
-  #formBsGrid .tb-header .tb-f-alamattujuan {
-    align-self: stretch;
-    position: relative;
-  }
-  #formBsGrid .tb-header .tb-f-alamatasal textarea.form-control,
-  #formBsGrid .tb-header .tb-f-alamattujuan textarea.form-control {
-    position: absolute;
-    inset: 0;
-    height: auto !important;
-  }
+  #formBsGrid .tb-f-ket          { grid-area: ket; }
   @media (max-width: 767.98px) {
     #formBsGrid .tb-header {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "nobukti" "tanggal" "asal" "alamatasal" "tujuan" "alamattujuan" "ket";
-    }
-    #formBsGrid .tb-header .tb-f-alamatasal textarea.form-control,
-    #formBsGrid .tb-header .tb-f-alamattujuan textarea.form-control {
-      position: static;
-    }
-  }
-
-  /* Varian tanpa baris Tanggal (buttonDetailAdd's page4) -- baris 2 grid tidak punya
-     field apapun di kolom nobukti, jadi tingginya tidak lagi ditentukan oleh input
-     Tanggal seperti di page2. Textarea alamat jadi tidak boleh lagi position:absolute
-     + height:auto (sempat overlap ke <hr>/tabel di bawahnya) -- dikunci ke tinggi
-     tetap 55px, persis seperti hasil uji lewat inspect element. */
-  #formBsGrid .tb-header.tb-header-notanggal .tb-f-alamatasal,
-  #formBsGrid .tb-header.tb-header-notanggal .tb-f-alamattujuan {
-    position: static;
-  }
-  #formBsGrid .tb-header.tb-header-notanggal .tb-f-alamatasal textarea.form-control,
-  #formBsGrid .tb-header.tb-header-notanggal .tb-f-alamattujuan textarea.form-control {
-    position: static;
-    height: 55px !important;
-  }
-
-  /* Varian Add/Edit (page2), tanpa kotak alamat gudang:
-       baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
-       baris 2: Keterangan (selebar No Bukti s/d Tanggal) */
-  #formBsGrid .tb-header.tb-header-satubaris {
-    grid-template-areas:
-      "nobukti tanggal asal tujuan"
-      "ket     ket     .    .";
-  }
-  @media (max-width: 767.98px) {
-    #formBsGrid .tb-header.tb-header-satubaris {
       grid-template-areas: "nobukti" "tanggal" "asal" "tujuan" "ket";
     }
   }
@@ -643,7 +588,7 @@
       <input type="text" class="form-control text-center" id="input_add_nourut" placeholder="" readonly hidden>
       <input type="text" class="form-control text-center" id="input_add_urut" placeholder="" readonly hidden>
 
-      <div class="tb-header tb-header-satubaris">
+      <div class="tb-header">
         <div class="tb-field tb-f-nobukti">
           <label>No Bukti</label>
           <input type="text" class="form-control text-left" id="input_add_nobukti" placeholder="" disabled>
@@ -2448,7 +2393,7 @@
   </div>
 
   <div id='formBsGrid' class="container-fluid">
-    <div class="tb-header tb-header-notanggal">
+    <div class="tb-header">
       <div class="tb-field tb-f-nobukti">
         <label>No Bukti</label>
         <input type="text" class="form-control text-left" id="detail_nobukti" placeholder="" disabled>
@@ -2461,22 +2406,13 @@
         <label>Gudang Asal</label>
         <input type="text" class="form-control text-left" value='-' id="detail_kodeGudangAsal" disabled>
       </div>
-      <div class="tb-field tb-f-alamatasal">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Gudang Asal"
-          class="form-control text-left" id="detail_namaGudangAsal" disabled></textarea>
-      </div>
       <div class="tb-field tb-f-tujuan">
         <label>Gudang Tujuan</label>
         <input type="text" class="form-control text-left" value='-' id="detail_kodeGudangTujuan" disabled>
       </div>
-      <div class="tb-field tb-f-alamattujuan">
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Gudang Tujuan"
-          class="form-control text-left" id="detail_namaGudangTujuan" disabled></textarea>
-      </div>
       <div class="tb-field tb-f-ket">
         <label>Keterangan</label>
-        <textarea style="width: 100%; resize: none;" rows=3 placeholder="Keterangan"
-          class="form-control" id="detail_keterangan" disabled></textarea>
+        <input type="text" class="form-control text-left" id="detail_keterangan" placeholder="Keterangan" disabled>
       </div>
     </div>
     <hr/>
@@ -4911,11 +4847,8 @@ function loadAll () {
 
 // Dropdown Gudang Asal/Tujuan di form Add -- disamakan dengan pola
 // muatDropdownGudangAsal()/onChangeGudangAsal() milik permintaantransferbarang.blade.php:
-// opsi "Kode - Nama" dan kotak di bawah dropdown menampilkan ALAMAT gudang (bukan lagi
-// "Nama (Kode)" dari NamagdgAsal/NamagdgTujuan hasil listing). Satu daftar DBGUDANG
-// (sudah termasuk kolom Alamat lewat endpoint polistgudang) dipakai bareng oleh kedua
-// dropdown dan juga dicari ulang oleh tbIsiDetailGudang() untuk mengisi #detail_namaGudang*
-// di page4 (Detail) dari kode Gudang Asal/Tujuan yang sudah tersimpan.
+// opsi "Kode - Nama" (bukan lagi "Nama (Kode)" dari NamagdgAsal/NamagdgTujuan hasil listing).
+// Satu daftar DBGUDANG (endpoint polistgudang) dipakai bareng oleh kedua dropdown.
 let listGudangDropdown = []
 function tbIsiDropdownGudang () {
   $.ajax({
@@ -4937,17 +4870,6 @@ function tbIsiDropdownGudang () {
       alertify.warning('Gagal memuat daftar gudang')
     }
   })
-}
-
-// Isi kotak alamat di page4 (Detail) dari listGudangDropdown yang sama -- dipanggil
-// setelah #detail_kodeGudangAsal/Tujuan di-set ke kode gudangnya (lihat buttonDetailAdd()).
-function tbIsiDetailGudang () {
-  let kodeAsal = $('#detail_kodeGudangAsal').val()
-  let kodeTujuan = $('#detail_kodeGudangTujuan').val()
-  let itemAsal = listGudangDropdown.find(function (g) { return g.KODEGDG === kodeAsal })
-  let itemTujuan = listGudangDropdown.find(function (g) { return g.KODEGDG === kodeTujuan })
-  document.getElementById('detail_namaGudangAsal').value = itemAsal ? (itemAsal.Alamat || '') : ''
-  document.getElementById('detail_namaGudangTujuan').value = itemTujuan ? (itemTujuan.Alamat || '') : ''
 }
 
 $(function () {
@@ -7208,7 +7130,6 @@ function refreshDataTableDetailAdd (NOBUKTI) {
       $("#detail_tanggal").val(header.Tanggal ? formatDate(header.Tanggal) : '');
       $("#detail_kodeGudangAsal").val(header.GDGASAL ?? '');
       $("#detail_kodeGudangTujuan").val(list[0]?.GdgTujuan ?? '');
-      tbIsiDetailGudang();
       $("#detail_keterangan").val(header.Keterangan ?? '');
 
       let rowTable = "";

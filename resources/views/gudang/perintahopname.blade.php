@@ -95,11 +95,15 @@
 
     <link
         rel="stylesheet"
-        href="{!! URL::asset('css/po-table-header.css') !!}?v={{ @filemtime(base_path('public/css/po-table-header.css')) ?: '1' }}"
+        href="{!! URL::asset('css/po-table-header.css') !!}?v={{ @filemtime(base_path('public/css/po-table-header.css')) ?: '1' }}
+    
+    "
     />
     <link
         rel="stylesheet"
-        href="{!! URL::asset('css/picker-kas.css') !!}?v={{ @filemtime(base_path('public/css/picker-kas.css')) ?: '1' }}"
+        href="{!! URL::asset('css/picker-kas.css') !!}?v={{ @filemtime(base_path('public/css/picker-kas.css')) ?: '1' }}
+    
+    "
     />
 
     {{-- Blok CSS lokal halaman ini -- disalin verbatim dari @section('css') transferbarang.blade.php
@@ -231,7 +235,7 @@
         }
 
         {{-- Tabel picker statis (bukan #tabel/#tabel2) yang dulu pakai thead bg-primary text-white --
-             diganti abu-abu + teks gelap, sesuai UI baru yang sama di semua halaman. --}}
+                             diganti abu-abu + teks gelap, sesuai UI baru yang sama di semua halaman. --}}
         #tabel_add_list_gudang thead th,
         #tabel_add_list_merk thead th,
         #tabel_add_list_modal thead th {
@@ -277,7 +281,6 @@
                 opacity: 1;
             }
         }
-
     </style>
 @endsection
 
@@ -533,7 +536,10 @@
                         </div>
 
                         <div id="rtBarTabel"></div>
-                        <table id="tabel" class="data-table po-aksi-hover po-list-tb">
+                        <table
+                            id="tabel"
+                            class="data-table po-aksi-hover po-list-tb"
+                        >
                             <thead style="white-space: nowrap"></thead>
                             <tbody id="tabel_data" class="text-left"></tbody>
                         </table>
@@ -549,7 +555,7 @@
         </div>
     </div>
 
-    <div id="page2" style="display: none" class="mainpage container-fluid">
+    <div id="page2" style="display: none" class="mainpage container-fluid po-form-page">
         <div class="row">
             <div class="col-8 text-left">
                 <h2></h2>
@@ -557,8 +563,8 @@
             <div class="col-4 text-right" id="contentContainer">
                 <button
                     type="button"
-                        class="btn btn-danger btn-action-danger btn-pill-primary"
-                        data-dismiss="modal"
+                    class="btn btn-danger btn-action-danger btn-pill-primary"
+                    data-dismiss="modal"
                     onclick="buttonCloseForm()"
                 >
                     CLOSE
@@ -579,266 +585,151 @@
                             value=""
                         />
 
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No Bukti</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="hidden"
-                                                class="form-control"
-                                                id="input_add_nourut"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_add_nobukti"
-                                                placeholder="No Bukti"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
+                        <input
+                            type="hidden"
+                            class="form-control"
+                            id="input_add_nourut"
+                            placeholder=""
+                            disabled
+                        />
+                        <div class="hdr-grid mb-3" style="--hdr-cols: 5">
+                            <div class="hdr-field">
+                                <label>No Bukti</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_add_nobukti"
+                                    placeholder="No Bukti"
+                                    disabled
+                                />
+                            </div>
+                            <div class="hdr-field">
+                                <label>Tanggal</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_add_tanggal"
+                                    placeholder=""
+                                    disabled
+                                />
+                            </div>
+                            <div class="hdr-field">
+                                <label>Tgl Plk.</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_add_tanggalpelaksanaan"
+                                    placeholder=""
+                                    disabled
+                                />
+                            </div>
+                            <div class="hdr-field">
+                                <label>Tgl Cutoff</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_add_tanggalcutoff"
+                                    placeholder=""
+                                    disabled
+                                />
+                            </div>
+                            <div class="hdr-field">
+                                <label>Headgroup</label>
+                                <div class="input-group flex-nowrap">
+                                    <input
+                                        id="input_add_kodehdgrp"
+                                        type="text"
+                                        class="form-control"
+                                        disabled
+                                    />
+
+                                    <button
+                                        id="buttonAddListHeadGroup"
+                                        type="button"
+                                        onclick="buttonAddListHeadGroup()"
+                                        class="btn btn-chip-biru"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tanggal</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_add_tanggal"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
+                            <div class="hdr-field">
+                                <label>Kategori</label>
+                                <div class="input-group flex-nowrap">
+                                    <input
+                                        id="input_add_kodekategori"
+                                        type="text"
+                                        class="form-control"
+                                        disabled
+                                    />
+
+                                    <button
+                                        id="buttonAddListKategori"
+                                        type="button"
+                                        onclick="buttonAddListKategori()"
+                                        class="btn btn-chip-biru"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
                                 </div>
                             </div>
+                            <div class="hdr-field">
+                                <label>SubKategori</label>
+                                <div class="input-group flex-nowrap">
+                                    <input
+                                        id="input_add_kodesubkategori"
+                                        type="text"
+                                        class="form-control"
+                                        disabled
+                                    />
 
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tgl Plk.</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_add_tanggalpelaksanaan"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
+                                    <button
+                                        id="buttonAddListSubKategori"
+                                        type="button"
+                                        onclick="buttonAddListSubKategori()"
+                                        class="btn btn-chip-biru"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
                                 </div>
                             </div>
+                            <div class="hdr-field">
+                                <label>Merk</label>
+                                <div class="input-group flex-nowrap">
+                                    <input
+                                        id="input_add_kodemerk"
+                                        type="text"
+                                        class="form-control"
+                                        disabled
+                                    />
 
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tgl Cutoff</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_add_tanggalcutoff"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
+                                    <button
+                                        id="buttonAddListMerk"
+                                        type="button"
+                                        onclick="buttonAddListMerk()"
+                                        class="btn btn-chip-biru"
+                                    >
+                                        <i class="bi bi-search"></i>
+                                    </button>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Headgroup</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodehdgrp"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <button
-                                                id="buttonAddListHeadGroup"
-                                                type="button"
-                                                onclick="
-                                                    buttonAddListHeadGroup()
-                                                "
-                                                class="btn btn-chip-biru"
-                                            >
-                                                <i class="bi bi-search"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Gudang</label>
+                                <select
+                                    id="input_add_gudang"
+                                    class="form-control"
+                                    disabled
+                                >
+                                    <option value="">- Pilih Gudang -</option>
+                                </select>
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Kategori</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodekategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <button
-                                                id="buttonAddListKategori"
-                                                type="button"
-                                                onclick="
-                                                    buttonAddListKategori()
-                                                "
-                                                class="btn btn-chip-biru"
-                                            >
-                                                <i class="bi bi-search"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>SubKategori</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodesubkategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <button
-                                                id="buttonAddListSubKategori"
-                                                type="button"
-                                                onclick="
-                                                    buttonAddListSubKategori()
-                                                "
-                                                class="btn btn-chip-biru"
-                                            >
-                                                <i class="bi bi-search"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Merk</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodemerk"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <button
-                                                id="buttonAddListMerk"
-                                                type="button"
-                                                onclick="buttonAddListMerk()"
-                                                class="btn btn-chip-biru"
-                                            >
-                                                <i class="bi bi-search"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row" style="margin-top: 0">
-                            <div class="col-md-6">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label l>Keterangan</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_keterangan"
-                                                type="text"
-                                                class="form-control"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Gudang</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <select
-                                                id="input_add_gudang"
-                                                class="form-control"
-                                                disabled
-                                            >
-                                                <option value="">
-                                                    - Pilih Gudang -
-                                                </option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field hdr-ket">
+                                <label l>Keterangan</label>
+                                <input
+                                    id="input_add_keterangan"
+                                    type="text"
+                                    class="form-control"
+                                />
                             </div>
                         </div>
                     </div>
@@ -851,41 +742,53 @@
                         style="padding: 0; margin: 0"
                     >
                         <div class="dph-table-outer">
-                        <div class="dph-table-wrap">
-                        <table
-                            id="addTable"
-                            class="dph-tb"
-                        >
-                            <thead class="text-center">
-                                <tr>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Kode Barang
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Nama Barang
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Satuan
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Qty Saldo
-                                    </th>
+                            <div class="dph-table-wrap">
+                                <table id="addTable" class="dph-tb">
+                                    <thead class="text-center">
+                                        <tr>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Kode Barang
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Nama Barang
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Satuan
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Qty Saldo
+                                            </th>
 
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Actions
-                                    </th>
-                                </tr>
-                            </thead>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Actions
+                                            </th>
+                                        </tr>
+                                    </thead>
 
-                            <tbody id="addTableData" class="">
-                                <tr>
-                                    <td colspan="6" class="text-center">
-                                        Belum ada data
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        </div>
+                                    <tbody id="addTableData" class="">
+                                        <tr>
+                                            <td colspan="6" class="text-center">
+                                                Belum ada data
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
@@ -904,12 +807,16 @@
         </div>
     </div>
 
-    <div id="page3" style="display: none" class="mainpage container-fluid">
+    <div id="page3" style="display: none" class="mainpage container-fluid po-form-page">
         <div class="row">
+            <div class="col-8 text-left">
+                <h2></h2>
+            </div>
             <div class="col-4 text-right" id="contentContainer">
                 <button
                     type="button"
                     class="btn btn-danger btn-action-danger btn-pill-primary"
+                    data-dismiss="modal"
                     onclick="buttonCloseForm()"
                 >
                     CLOSE
@@ -917,7 +824,7 @@
             </div>
         </div>
 
-        <div id="" class="" >
+        <div id="" class="">
             <div id="formBsGrid" class="">
                 <div class="">
                     <div class="container-fluid">
@@ -928,241 +835,111 @@
                             value=""
                         />
 
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No Bukti</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="hidden"
-                                                class="form-control"
-                                                id="input_detail_nourut"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_detail_nobukti"
-                                                placeholder="No Bukti"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                        <input
+                            type="hidden"
+                            class="form-control"
+                            id="input_detail_nourut"
+                            placeholder=""
+                            disabled
+                        />
+                        <div class="hdr-grid mb-3" style="--hdr-cols: 5">
+                            <div class="hdr-field">
+                                <label>No Bukti</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_detail_nobukti"
+                                    placeholder="No Bukti"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tanggal</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_detail_tanggal"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Tanggal</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_detail_tanggal"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tgl Plk.</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_detail_tanggalpelaksanaan"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Tgl Plk.</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_detail_tanggalpelaksanaan"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -5px">
-                            <div class="col-md-6">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label>Keterangan</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-10">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_keterangan"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <!-- <button id="buttonAddListValas" type="button" onclick="buttonAddListValas()" class="btn btn-primary" disabled >+</button> -->
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Tgl Cutoff</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_detail_tanggalcutoff"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tgl Cutoff</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_detail_tanggalcutoff"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Headgroup</label>
+                                <input
+                                    id="input_detail_kodehdgrp"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Headgroup</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodehdgrp"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Kategori</label>
+                                <input
+                                    id="input_detail_kodekategori"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Kategori</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodekategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>SubKategori</label>
+                                <input
+                                    id="input_detail_kodesubkategori"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
+                            <div class="hdr-field">
+                                <label>Gudang</label>
+                                <input
+                                    id="input_detail_gudang"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
 
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>SubKategori</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodesubkategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                                <!-- <button id="buttonAddListValas" type="button" onclick="buttonAddListValas()" class="btn btn-primary" disabled >+</button> -->
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Gudang</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_gudang"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-
-                                            <!-- <button id="buttonAddListValas" type="button" onclick="buttonAddListValas()" class="btn btn-primary" disabled >+</button> -->
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Merk</label>
+                                <input
+                                    id="input_detail_kodemerk"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Merk</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
+                            <div class="hdr-field hdr-ket">
+                                <label>Keterangan</label>
+                                <input
+                                    id="input_detail_keterangan"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
 
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodemerk"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                                <!-- <button id="buttonAddListValas" type="button" onclick="buttonAddListValas()" class="btn btn-primary" disabled >+</button> -->
                             </div>
                         </div>
                     </div>
@@ -1176,37 +953,46 @@
                         style="padding: 0; margin: 0"
                     >
                         <div class="dph-table-outer">
-                        <div class="dph-table-wrap">
-                        <table
-                            id="detailTable"
-                            class="dph-tb"
-                        >
-                            <thead class="text-center">
-                                <tr>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Kode Barang
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Nama Barang
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Satuan
-                                    </th>
-                                    <th style="padding: 4px 12px" scope="col">
-                                        Qty Saldo
-                                    </th>
-                                </tr>
-                            </thead>
+                            <div class="dph-table-wrap">
+                                <table id="detailTable" class="dph-tb">
+                                    <thead class="text-center">
+                                        <tr>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Kode Barang
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Nama Barang
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Satuan
+                                            </th>
+                                            <th
+                                                style="padding: 4px 12px"
+                                                scope="col"
+                                            >
+                                                Qty Saldo
+                                            </th>
+                                        </tr>
+                                    </thead>
 
-                            <tbody id="detailTableData" class="">
-                                <tr>
-                                    <td colspan="5" class="text-center">
-                                        Belum ada data
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        </div>
+                                    <tbody id="detailTableData" class="">
+                                        <tr>
+                                            <td colspan="5" class="text-center">
+                                                Belum ada data
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                     <div class="container-fluid">
@@ -1976,9 +1762,9 @@
             let type = col[3];
 
             {{-- Status (varchar "Belum"/"Batal"/"Sudah") -- badge titik+pill .sp-badge, sama
-               seperti kolom Status di permintaanpemakaian.blade.php (hijau untuk Sudah, merah
-               untuk Belum/Batal). Label aslinya dipertahankan (bukan di-hardcode "Sudah"/
-               "Belum") supaya "Batal" tetap tampil apa adanya. --}}
+                               seperti kolom Status di permintaanpemakaian.blade.php (hijau untuk Sudah, merah
+                               untuk Belum/Batal). Label aslinya dipertahankan (bukan di-hardcode "Sudah"/
+                               "Belum") supaya "Batal" tetap tampil apa adanya. --}}
             if (col[0] === "Status") {
                 let label = raw !== undefined && raw !== null ? raw : "";
                 let sudah = String(raw).trim().toLowerCase() === "sudah";
@@ -2021,8 +1807,7 @@
             let r = row[0];
             let nobukti = opPickCI(r, "NoBukti");
             let sudah = Number(opPickCI(r, "IsOtorisasi1")) === 1;
-            let html =
-                '<td class="text-center"><div class="po-aksi-wrap">';
+            let html = '<td class="text-center"><div class="po-aksi-wrap">';
             html +=
                 '<button class="btn btn-warning btn-sm" title="Detail" type="button" onclick="buttonDetail(\'' +
                 nobukti +
@@ -2058,9 +1843,9 @@
             return (rows || []).filter(function (row) {
                 let r = row[0];
                 {{-- Status Otorisasi (IsOtorisasi1 bool) dan Status Opname (varchar
-                 "Belum"/"Sudah"/"Batal", mencerminkan progres di Opname Barang) adalah dua
-                 konsep berbeda -- SPK bisa saja sudah diotorisasi tapi belum "di-opname",
-                 atau sebaliknya -- jadi disaring independen, bukan AND dipaksa cocok. --}}
+                                 "Belum"/"Sudah"/"Batal", mencerminkan progres di Opname Barang) adalah dua
+                                 konsep berbeda -- SPK bisa saja sudah diotorisasi tapi belum "di-opname",
+                                 atau sebaliknya -- jadi disaring independen, bukan AND dipaksa cocok. --}}
                 if (oto !== "" && String(Number(opPickCI(r, "IsOtorisasi1"))) !== oto) {
                     return false;
                 }

@@ -191,71 +191,34 @@
 
         <div id="modalBodyAddMain" class="">
             <div class="modal-body" id="formBsGrid">
-                <div class="row">
+                <input type="hidden" class="form-control" id="input_nourut">
 
-                    <input type="hidden" class="form-control" id="input_nourut">
-
-                    <div class="col-md-12">
-                        <div class="row">
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label>No Bukti</label>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <input type="text" class="form-control text-left" id="input_nobukti"
-                                        placeholder="" disabled>
-                                </div>
-                            </div>
-
-                            <div class="col-1">
-                                <div class="form-group">
-                                    <label>Gudang</label>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    {{-- Gudang: dropdown select
-                         Opsi dimuat sekali lewat muatDropdownGudang() (endpoint
-                         polistgudang), lalu dipilih user langsung tanpa modal. --}}
-                                    <select class="form-control text-left lockableHeader lockableModeDetail"
-                                        id="input_gudang" onchange="onChangeInputGudang()">
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label>Tanggal</label>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <input type="date" class="form-control text-center" id="input_tanggal"
-                                        value="{!! date('Y-m-d') !!}" disabled>
-                                </div>
-                            </div>
-                        </div>
+                <div class="hdr-grid mb-3">
+                    <div class="hdr-field">
+                        <label>No Bukti</label>
+                        <input type="text" class="form-control text-left" id="input_nobukti"
+                            placeholder="" disabled>
                     </div>
-
-                    <div class="col-md-12">
-                        <div class="row">
-                            <div class="col-md-1">
-                                <div class="form-group">
-                                    <label>Keterangan</label>
-                                </div>
-                            </div>
-                            <div class="col-md-5">
-                                <div class="form-group">
-                                    <textarea style="width: 100%; resize: none" rows="2" placeholder="Keterangan"
-                                        class="form-control text-left lockableHeader lockableModeDetail" id="input_keterangan"
-                                        onblur="onChangeKeterangan()"></textarea>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="hdr-field">
+                        <label>Gudang</label>
+                        {{-- Gudang: dropdown select
+                             Opsi dimuat sekali lewat muatDropdownGudang() (endpoint
+                             polistgudang), lalu dipilih user langsung tanpa modal. --}}
+                        <select class="form-control text-left lockableHeader lockableModeDetail"
+                            id="input_gudang" onchange="onChangeInputGudang()">
+                        </select>
                     </div>
-
+                    <div class="hdr-field">
+                        <label>Tanggal</label>
+                        <input type="date" class="form-control text-center" id="input_tanggal"
+                            value="{!! date('Y-m-d') !!}" disabled>
+                    </div>
+                    <div class="hdr-field hdr-ket">
+                        <label>Keterangan</label>
+                        <input type="text" placeholder="Keterangan"
+                            class="form-control text-left lockableHeader lockableModeDetail" id="input_keterangan"
+                            onblur="onChangeKeterangan()">
+                    </div>
                 </div>
             </div>
         </div>
@@ -542,7 +505,7 @@
         var gtipeformitem = g_tipeformitemNone;
 
         // Keterangan terakhir yang tersimpan di DB (diisi refreshForm) — onChangeKeterangan() hanya
-        // menyimpan kalau isi textarea berbeda dari nilai ini.
+        // menyimpan kalau isi input berbeda dari nilai ini.
         var g_noteTersimpan = "";
 
         const g_modalNone = "";
@@ -2061,8 +2024,10 @@
                             $("#input_nourut").val(dataHeader.NOURUT);
                             $("#input_tanggal").val(doSetFormatDate(dataHeader.tanggal, "-"));
                             $("#input_gudang").val(dataHeader.Kodegdg);
-                            g_noteTersimpan = nullToEmpty(dataHeader.note);
-                            $("#input_keterangan").val(g_noteTersimpan);
+                            $("#input_keterangan").val(nullToEmpty(dataHeader.note));
+                            // Dibaca balik: input satu baris membuang baris baru dari catatan lama, jangan
+                            // sampai blur tanpa perubahan dianggap edit lalu tersimpan.
+                            g_noteTersimpan = $("#input_keterangan").val();
 
                             dataBrowse['gudang'] = dataHeader.Kodegdg;
                         }
@@ -2231,7 +2196,7 @@
 
         // Mode Add: keterangan ikut terkirim bersama item pertama (cart["note"] di cekValidate), dan
         // setelah item pertama tersimpan successAdd() memindah form ke mode Edit. Mode Edit: header
-        // sudah ada di DBUBAHKEMASAN, jadi keterangan disimpan langsung saat textarea kehilangan fokus.
+        // sudah ada di DBUBAHKEMASAN, jadi keterangan disimpan langsung saat input kehilangan fokus.
         function onChangeKeterangan() {
             if (gtipeform != g_tipeformEdit) return;
 

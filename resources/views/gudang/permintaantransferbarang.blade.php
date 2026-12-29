@@ -44,17 +44,15 @@
             height: auto;
         }
 
-        /* Header form: grid 4 kolom supaya baris sejajar.
-             baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
-             baris 2: Keterangan (selebar No Bukti s/d Tanggal)
+        /* Header form: grid 5 kolom sama lebar dalam satu baris:
+             No Bukti | Tanggal | Gudang Asal | Gudang Tujuan | Keterangan
            Label langsung di atas field (tanpa .form-group) supaya jaraknya rapat. */
         .ttb-header {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             grid-template-areas:
-                "nobukti tanggal asal tujuan"
-                "ket     ket     .    .";
-            column-gap: 24px;
+                "nobukti tanggal asal tujuan ket";
+            column-gap: 16px;
             row-gap: 16px;
             align-items: start;
         }
@@ -456,9 +454,8 @@
 
         <div id="modalBodyAddMain" class="">
             <div class="modal-body" id="formBsGrid">
-                {{-- Header: grid 4 kolom (lihat .ttb-header).
-                     baris 1: No Bukti | Tanggal | Gudang Asal | Gudang Tujuan
-                     baris 2: Keterangan (selebar No Bukti s/d Tanggal)
+                {{-- Header: grid 5 kolom dalam satu baris (lihat .ttb-header).
+                     No Bukti | Tanggal | Gudang Asal | Gudang Tujuan | Keterangan
                      Gudang Asal/Tujuan: dropdown, opsi dimuat lewat muatDropdownGudangAsal()/muatDropdownGudangTujuan()
                      (endpoint prtlistgudangasal/tujuan), otomatis exclude gudang lawan supaya asal != tujuan. --}}
                 <div class="ttb-header">

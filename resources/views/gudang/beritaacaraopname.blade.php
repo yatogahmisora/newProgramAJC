@@ -876,189 +876,88 @@
                             value=""
                         />
 
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No Bukti</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="hidden"
-                                                class="form-control"
-                                                id="input_add_nourut"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_add_nobukti"
-                                                placeholder="No Bukti"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                        <input
+                            type="hidden"
+                            class="form-control"
+                            id="input_add_nourut"
+                            placeholder=""
+                            disabled
+                        />
+                        <div class="hdr-grid mb-3">
+                            <div class="hdr-field">
+                                <label>No Bukti</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_add_nobukti"
+                                    placeholder="No Bukti"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tanggal</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_add_tanggal"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Tanggal</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_add_tanggal"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No PR Opname</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_add_noperintah"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>No PR Opname</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_add_noperintah"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Headgroup</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodehdgrp"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Headgroup</label>
+                                <input
+                                    id="input_add_kodehdgrp"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Kategori</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodekategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Kategori</label>
+                                <input
+                                    id="input_add_kodekategori"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Gudang</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_gudang"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Gudang</label>
+                                <input
+                                    id="input_add_gudang"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Merk</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-              </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_kodemerk"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Merk</label>
+                                <input
+                                    id="input_add_kodemerk"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                        </div>
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-6">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label>Keterangan</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_add_keterangan"
-                                                type="text"
-                                                class="form-control"
-                                                onblur="onChangeHeader()"
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field hdr-ket">
+                                <label>Keterangan</label>
+                                <input
+                                    id="input_add_keterangan"
+                                    type="text"
+                                    class="form-control"
+                                    onblur="onChangeHeader()"
+                                />
                             </div>
                         </div>
                     </div>
@@ -1187,189 +1086,88 @@
                             value=""
                         />
 
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No Bukti</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="hidden"
-                                                class="form-control"
-                                                id="input_detail_nourut"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_detail_nobukti"
-                                                placeholder="No Bukti"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                        <input
+                            type="hidden"
+                            class="form-control"
+                            id="input_detail_nourut"
+                            placeholder=""
+                            disabled
+                        />
+                        <div class="hdr-grid mb-3">
+                            <div class="hdr-field">
+                                <label>No Bukti</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_detail_nobukti"
+                                    placeholder="No Bukti"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Tanggal</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="date"
-                                                class="form-control text-left"
-                                                id="input_detail_tanggal"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Tanggal</label>
+                                <input
+                                    type="date"
+                                    class="form-control text-left"
+                                    id="input_detail_tanggal"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>No PR Opname</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="form-group">
-                                            <input
-                                                type="text"
-                                                class="form-control"
-                                                id="input_detail_noperintah"
-                                                placeholder=""
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>No PR Opname</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="input_detail_noperintah"
+                                    placeholder=""
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Headgroup</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodehdgrp"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Headgroup</label>
+                                <input
+                                    id="input_detail_kodehdgrp"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Kategori</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodekategori"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Kategori</label>
+                                <input
+                                    id="input_detail_kodekategori"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                        </div>
-
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Gudang</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_gudang"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Gudang</label>
+                                <input
+                                    id="input_detail_gudang"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                            <div class="col-md-3">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <label>Merk</label>
-                                        </div>
-                                    </div>
-                                    <!-- <div class="col-4 text-right">
-
-                </div> -->
-                                    <div class="col-md-8">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_kodemerk"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field">
+                                <label>Merk</label>
+                                <input
+                                    id="input_detail_kodemerk"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
-                        </div>
-                        <div class="row" style="margin-top: -10px">
-                            <div class="col-md-6">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="form-group">
-                                            <label>Keterangan</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="input-group form-group">
-                                            <input
-                                                id="input_detail_keterangan"
-                                                type="text"
-                                                class="form-control"
-                                                disabled
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="hdr-field hdr-ket">
+                                <label>Keterangan</label>
+                                <input
+                                    id="input_detail_keterangan"
+                                    type="text"
+                                    class="form-control"
+                                    disabled
+                                />
                             </div>
                         </div>
                     </div>

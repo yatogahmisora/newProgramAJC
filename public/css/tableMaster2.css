@@ -1032,3 +1032,11 @@ table.data-table.po-aksi-hover:where(.po-list-tb) tbody tr:hover td:first-child 
     padding-top: 0;
     padding-bottom: 0;
 }
+
+/* Header form gudang: grid N kolom (default 4, ubah lewat --hdr-cols), label di atas input,
+   Keterangan selalu di kolom paling kanan. Di layar sempit jadi satu kolom. */
+.hdr-grid { display: grid; grid-template-columns: repeat(var(--hdr-cols, 4), minmax(0, 1fr)); column-gap: 16px; row-gap: 12px; align-items: start; }
+.hdr-grid > .hdr-field { display: flex; flex-direction: column; min-width: 0; }
+.hdr-grid > .hdr-field > label { margin: 0 0 6px; }
+.hdr-grid > .hdr-ket { grid-column: -2 / -1; }
+@media (max-width: 767.98px) { .hdr-grid { grid-template-columns: minmax(0, 1fr); } .hdr-grid > .hdr-ket { grid-column: auto; } }
